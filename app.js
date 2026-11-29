@@ -28,11 +28,14 @@ function arts(k, idx) {
     var a = list[idx];
     var h = '<p class="note" style="margin-top:26px"><a href="#' + k + '">← Tất cả ' + c.n + '</a></p>' +
       '<article><div class="wg"><div>' +
-      '<h1 style="margin-top:0">' + a.t + '</h1>' +
+      '<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">' +
+      '<h1 style="margin:0">' + a.t + '</h1>' +
+      '<button class="spk" id="asay" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>' +
+      '</div>' +
       '<p><b>' + a.vi + '</b></p>' +
       '<p>' + a.story + '</p>' +
-      '<p class="para" style="font-size:18px">' + a.ex + '</p>' +
-      '<p class="note">' + a.note + '</p>' +
+      '<p class="para" style="font-size:18px"><span class="sl">Ex:</span> ' + a.ex + '</p>' +
+      '<p class="note"><b>Ngữ cảnh:</b> ' + a.note + '</p>' +
       '</div><div class="wimg">' + (a.img ? '<img src="' + a.img + '" alt="' + a.t + '">' : BUB) + '</div></div></article>' +
       '<h2>More ' + c.n + 's</h2><div class="list">';
     list.forEach(function(x, i) {
@@ -43,6 +46,15 @@ function arts(k, idx) {
       }
     });
     app.innerHTML = h + '</div>' + donate();
+    document.getElementById("asay").onclick = function() {
+      if (window.speechSynthesis) {
+        speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(a.t);
+        u.lang = "en-US";
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+      }
+    };
     return;
   }
   var h = '<h1>' + c.n + '</h1><p class="lead">' + c.d + '</p><div class="list">';
