@@ -15,7 +15,7 @@ function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"
 function IDX(){var r=[];BK.forEach(function(b){r.push({t:b.t,s:b.a+" · bài đọc",h:b.ok?"#"+b.id:null,k:b.a})});
  Object.keys(LS).forEach(function(id){var L=LS[id],txt=L.P.map(function(p){return p.map(function(s){return s[0].replace(/\[\[|\]\]/g,"")+" "+s[1]}).join(" ")}).join(" ");r.push({t:L.title,s:"có trong nội dung bài đọc",h:"#"+id,k:txt});Object.keys(L.V).forEach(function(w){r.push({t:w,s:"từ vựng · "+L.V[w]+" · "+L.title,h:"#"+id,k:L.V[w]})})});
  WOTD.forEach(function(w){r.push({t:w.w,s:"Word of the Day · "+w.vi,h:"#wotd",k:w.vi+" "+w.en})});
- ["idiom","slang"].forEach(function(k){ARTS[k].forEach(function(a){r.push({t:a.t,s:CATS[k].n+" · "+a.vi,h:"#"+k,k:a.vi+" "+a.story})})});return r}
+["idiom","slang"].forEach(function(k){ARTS[k].forEach(function(a,i){r.push({t:a.t,s:CATS[k].n+" · "+a.vi,h:"#"+k+"/"+i,k:a.vi+" "+a.story})})});return r}
 function results(q){var n=norm(q),c=0,h='<h1>Kết quả tìm kiếm</h1><p class="lead">Từ khóa: “'+esc(q)+'”</p><div class="list">';IDX().forEach(function(x){if(norm(x.t+" "+x.k).indexOf(n)>=0){c++;h+=(x.h?'<a class="item" href="'+x.h+'">':'<div class="item lock">')+'<div><strong>'+x.t+'</strong><br><span>'+x.s+'</span></div>'+(x.h?'</a>':'<span>Sắp có</span></div>')}});if(!c)h+='<p class="note">Chưa thấy kết quả. Thử từ khóa ngắn hơn hoặc viết bằng tiếng Anh.</p>';app.innerHTML=h+'</div>'+donate();nav("search");scrollTo(0,0)}
 var app=document.getElementById("app"),T0=0,state={};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
@@ -76,7 +76,8 @@ function finish(){var mins=Math.max((Date.now()-T0)/60000,.1),wc=words().split("
  document.getElementById("rw").innerHTML='<div class="reward"><div class="big">🐰🎉</div><h2 style="margin:8px 0">'+msg+'</h2><p>Chuỗi hiện tại: '+stk+' ngày. Tốc độ đọc: <b>'+wpm+' từ/phút</b>.'+cmp+'</p><p class="note">Mục tiêu nhỏ cho lần sau: thêm 5 từ/phút.</p><p>'+(nx?'Gợi ý bài tiếp theo: <a href="#'+nx.id+'">'+nx.t+'</a>':'Bài tiếp theo cùng cấp sắp có. Quay lại <a href="#home">trang chủ</a> xem bài mới nhé.')+'</p></div>';
  document.getElementById("rw").scrollIntoView({behavior:"smooth"})}
 function route(){var h=location.hash.slice(1);if(window.speechSynthesis)speechSynthesis.cancel();
- nav(h);if(LS[h]){PR=LS[h];read();scrollTo(0,0)}else if(h==="wotd"){wotd();scrollTo(0,0)}else if(ARTS[h]){arts(h);scrollTo(0,0)}else if(/^level-\d$/.test(h)){level(+h.slice(6));scrollTo(0,0)}else{home();var el=h&&document.getElementById(h);if(el)el.scrollIntoView();else scrollTo(0,0)}}
+ nav(h);if(LS[h]){PR=LS[h];read();scrollTo(0,0)}else if(h==="wotd"){wotd();scrollTo(0,0)}else if(ARTS[h]){arts(h);scrollTo(0,0)}else if(/^(idiom|slang)\/\d+$/.test(h)){var p=h.split("/");arts(p[0],+p[1]);scrollTo(0,0)}
+else if(/^level-\d$/.test(h)){level(+h.slice(6));scrollTo(0,0)}else{home();var el=h&&document.getElementById(h);if(el)el.scrollIntoView();else scrollTo(0,0)}}
 document.getElementById("sform").onsubmit=function(e){e.preventDefault();var q=document.getElementById("q").value.trim();if(q)results(q)};function boot(){var names=MANIFEST.lessons||[],left=names.length;
  function done(){BK=names.filter(function(x){return LS[x]}).map(function(x){var L=LS[x];return {id:L.id,lv:L.lv,t:L.title,a:L.author,m:L.m,ok:1}}).concat((MANIFEST.soon||[]).map(function(x,i){return {id:"soon-"+i,lv:x.lv,t:x.t,a:x.a,m:x.m}}));route()}
  if(window.BUNDLED||!left){done();return}
