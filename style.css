@@ -79,3 +79,4 @@ main:has(#art) > .goal {
 .wc .wd b {
   padding: 3px 10px;
 }
+.pimg { display: block; width: 100%; max-width: 460px; max-height: 320px; object-fit: cover; margin: 0 auto 22px; border-radius: 10px; }
