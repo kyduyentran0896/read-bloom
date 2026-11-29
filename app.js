@@ -1,0 +1,84 @@
+// Mã chạy của trang. Thông thường không cần sửa file này.
+var LS={},BK=[],PR=null;function addLesson(o){LS[o.id]=o}
+function wtd(){var d=new Date();return WOTD[Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%WOTD.length]}
+function wcard(){var w=wtd();return '<a class="wc" href="#wotd"><p class="wd"><b>Word of the Day:</b> '+new Date().toLocaleDateString("en-US",{month:"long",day:"numeric"})+'</p><div class="ww"><span class="wword2">'+w.w+'</span><svg class="spk2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><p class="wmeta">'+w.pos+'<span class="bar"></span><i>'+w.pron+'</i></p><p class="wdef">'+w.en+'</p><p class="wex"><span class="sl">//</span> '+w.ex+'</p><small>Xem đầy đủ ›</small></a>'}
+function nav(h){var L=[["home","Luyện đọc"],["wotd","Word of the Day"]],R=[["idiom","Idiom"],["slang","Slang"]];function f(a){return a.map(function(c){var on=(c[0]==="home"&&!CATS[h]&&h!=="search")||h===c[0];return '<a href="#'+c[0]+'"'+(on?' class="on"':'')+'>'+c[1]+'</a>'}).join("")}document.getElementById("catsL").innerHTML=f(L);document.getElementById("catsR").innerHTML=f(R)}
+var WIMG='<svg viewBox="0 0 220 150" aria-hidden="true"><rect class="pg" x="10" y="20" width="95" height="110" rx="6"/><rect class="pg" x="115" y="20" width="95" height="110" rx="6"/><path class="ln2" d="M24 48h66M24 66h66M24 84h50M130 48h66M130 66h66M130 84h50"/><path class="bk" d="M178 20v34l8-7 8 7V20z"/><path class="sp" d="M110 4l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/></svg>';
+function wotd(){var w=wtd(),h='<div class="wh"><p class="wd"><b>Word of the Day:</b> '+new Date().toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})+'</p><div class="ww"><h1 class="wword">'+w.w+'</h1><button class="spk" id="wsay" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><p class="wmeta">'+w.pos+'<span class="bar"></span><i>'+w.pron+'</i><span class="bar"></span>'+w.lv+'</p></div><h2>What it Means</h2><div class="wg"><div><p class="wdef">'+w.en+'</p><p class="wvi">'+w.vi+'</p><p class="wex"><span class="sl">//</span> '+w.ex+'</p><p class="wexvi">'+w.exvi+'</p><p class="note">'+w.note+'</p><a class="seebtn" target="_blank" rel="noopener" href="https://www.merriam-webster.com/dictionary/'+w.w+'">Xem trong từ điển ›</a></div><div class="wimg">'+(w.img?'<img src="'+w.img+'" alt="'+w.w+'">':WIMG)+'</div></div><h2>Các từ khác</h2><div class="list">';
+ WOTD.forEach(function(x){if(x!==w)h+='<div class="item"><div><strong>'+x.w+'</strong> <span>'+x.pos+' · '+x.lv+'</span><br><span>'+x.vi+'</span></div></div>'});
+ app.innerHTML=h+'</div>'+donate();document.getElementById("wsay").onclick=function(){if(window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(w.w);u.lang="en-US";u.rate=.8;speechSynthesis.speak(u)}}}
+var BUB='<svg viewBox="0 0 220 150" aria-hidden="true"><path class="pg" d="M20 15h180a12 12 0 0 1 12 12v70a12 12 0 0 1-12 12H90l-34 26v-26H20a12 12 0 0 1-12-12V27a12 12 0 0 1 12-12z"/><path class="ln2" d="M40 48h140M40 68h140M40 88h90"/><path class="sp" d="M190 8l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg>';
+function arts(k){var c=CATS[k],h='<h1>'+c.n+'</h1><p class="lead">'+c.d+'</p>';ARTS[k].forEach(function(a){h+='<article><div class="wg"><div><h2 style="margin-top:0">'+a.t+'</h2><p><b>'+a.vi+'</b></p><p>'+a.story+'</p><p class="para" style="font-size:18px">'+a.ex+'</p><p class="note">'+a.note+'</p></div><div class="wimg">'+(a.img?'<img src="'+a.img+'" alt="'+a.t+'">':BUB)+'</div></div></article>'});app.innerHTML=h+donate()}
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d")}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function IDX(){var r=[];BK.forEach(function(b){r.push({t:b.t,s:b.a+" · bài đọc",h:b.ok?"#"+b.id:null,k:b.a})});
+ Object.keys(LS).forEach(function(id){var L=LS[id],txt=L.P.map(function(p){return p.map(function(s){return s[0].replace(/\[\[|\]\]/g,"")+" "+s[1]}).join(" ")}).join(" ");r.push({t:L.title,s:"có trong nội dung bài đọc",h:"#"+id,k:txt});Object.keys(L.V).forEach(function(w){r.push({t:w,s:"từ vựng · "+L.V[w]+" · "+L.title,h:"#"+id,k:L.V[w]})})});
+ WOTD.forEach(function(w){r.push({t:w.w,s:"Word of the Day · "+w.vi,h:"#wotd",k:w.vi+" "+w.en})});
+ ["idiom","slang"].forEach(function(k){ARTS[k].forEach(function(a){r.push({t:a.t,s:CATS[k].n+" · "+a.vi,h:"#"+k,k:a.vi+" "+a.story})})});return r}
+function results(q){var n=norm(q),c=0,h='<h1>Kết quả tìm kiếm</h1><p class="lead">Từ khóa: “'+esc(q)+'”</p><div class="list">';IDX().forEach(function(x){if(norm(x.t+" "+x.k).indexOf(n)>=0){c++;h+=(x.h?'<a class="item" href="'+x.h+'">':'<div class="item lock">')+'<div><strong>'+x.t+'</strong><br><span>'+x.s+'</span></div>'+(x.h?'</a>':'<span>Sắp có</span></div>')}});if(!c)h+='<p class="note">Chưa thấy kết quả. Thử từ khóa ngắn hơn hoặc viết bằng tiếng Anh.</p>';app.innerHTML=h+'</div>'+donate();nav("search");scrollTo(0,0)}
+var app=document.getElementById("app"),T0=0,state={};
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function J(k,d){try{return JSON.parse(ls(k))||d}catch(e){return d}}
+function ds(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}function today(){return ds(new Date())}
+function days(){return J("days",[])}
+function streak(){var d=days(),n=0,c=new Date();if(d.indexOf(today())<0)c.setDate(c.getDate()-1);while(d.indexOf(ds(c))>=0){n++;c.setDate(c.getDate()-1)}return n}
+function isDone(id){return ls("done:"+id)==="1"}
+function words(){return PR.P.map(function(p){return p.map(function(s){return s[0]}).join(" ")}).join(" ").replace(/\[\[|\]\]/g,"")}
+function chips(){var d=days().indexOf(today())>=0;return '<div class="goal"><span class="chip">🔥 Chuỗi '+streak()+' ngày</span><span class="chip">'+(d?'✅ Hôm nay đã đọc':'🎯 Mục tiêu hôm nay: đọc 1 bài')+'</span></div>'}
+function bookItem(b){var tg=b.ok?(isDone(b.id)?'<span class="done">Đã đọc ✓</span>':'<span>'+b.m+' phút</span>'):'<span>Sắp có</span>';return (b.ok?'<a class="item" href="#'+b.id+'">':'<div class="item lock">')+'<div><strong>'+b.t+'</strong><br><span>'+b.a+'</span></div>'+tg+(b.ok?'</a>':'</div>')}
+function home(){var h='<h1 class="ctr">Luyện đọc tiếng Anh theo từng bậc</h1><p class="lead ctr">Bạn hãy chọn bậc đọc phù hợp với bản thân. Khi đọc, bạn có thể bấm vào câu hoặc từ để xem gợi ý. Nếu thấy dễ hoặc đã có tiến bộ, hãy bước lên bậc tiếp theo nhé!</p><div class="wcw">'+wcard()+'</div><div class="goalc">'+chips()+'</div><div class="hm"><nav class="stairs">';
+ LV.forEach(function(l,i){h+='<a class="step" href="#level-'+(i+1)+'"><b>'+l[0]+'</b><small>'+l[1]+'</small></a>'});h+='</nav>';
+ LV.forEach(function(l,i){var bs=BK.filter(function(b){return b.lv===i+1});h+='<div class="fold" style="--c:var(--s'+(i+1)+');--tc:var(--t'+(i+1)+')"><h2 class="lvh"><span>'+l[0]+'</span><span class="bead">'+l[1]+'</span></h2><div class="fbody"><div class="list">';bs.slice(0,3).forEach(function(b){h+=bookItem(b)});h+='</div><p class="more"><a class="seebtn" href="#level-'+(i+1)+'">Xem tất cả bài '+l[0]+' ›</a></p></div></div>'});
+ app.innerHTML=h+'</div>'+donate()}
+function level(n){var l=LV[n-1],bs=BK.filter(function(b){return b.lv===n}),h='<p class="note" style="margin-top:26px"><a href="#home">← Trang chủ</a></p><h1 style="margin-top:8px">'+l[0]+' <span class="bead">'+l[1]+'</span></h1><p class="note">'+bs.length+' bài đọc</p><div class="list">';bs.forEach(function(b){h+=bookItem(b)});app.innerHTML=h+'</div>'+donate()}
+var CUP='<svg class="cup" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 6c-2 3 2 4 0 8M24 4c-2 3 2 4 0 9"/><path class="f" d="M9 21h26v9c0 6-5 11-13 11S9 36 9 30z"/><path d="M35 24h3a5 5 0 0 1 0 10h-4"/></svg>';function donate(){return '<section class="donate">'+CUP+'<p>'+SETTINGS.donateText+'</p><details class="qrbox"><summary class="btn">Ủng hộ tác giả</summary><img class="qr" src="'+SETTINGS.qr+'" alt="Mã QR ủng hộ English with Kristen" width="260" height="260"><p class="note">'+SETTINGS.qrNote+'</p></details><p class="note" style="margin-top:12px">'+SETTINGS.footNote+'</p></section>'}
+function body(ch){var n=0,h="";PR.P.forEach(function(p,pi){h+='<p class="para">';p.forEach(function(s,si){var t=s[0];
+ if(ch){t=t.replace(/\[\[|\]\]/g,"").split(" ").map(function(w){n++;var c=w.replace(/[^A-Za-z-]/g,"");return(n%6===0&&c.length>3)?'<input class="cl" data-a="'+c.toLowerCase()+'" aria-label="điền từ">'+w.replace(c,""):w}).join(" ")}
+ else t=t.replace(/\[\[(.+?)\]\]/g,'<button class="v" data-w="$1">$1</button>');
+ h+='<span class="s" data-p="'+pi+'" data-s="'+si+'" tabindex="0">'+t+'</span> '});h+='</p>'});return h}
+function read(){state={ch:0,fc:0,flip:0};T0=Date.now();var keys=Object.keys(PR.V);
+ var h='<p class="note" style="margin-top:26px"><a href="#home">← Tất cả bài</a> · '+LV[PR.lv-1][0]+' '+LV[PR.lv-1][1]+'</p><h1 style="margin-top:8px">'+PR.title+'</h1><p class="lead" style="margin:0">'+PR.by+' · '+words().split(" ").length+' từ</p>'+chips()+
+ '<div class="tip"><b>Mẹo đọc ở bậc '+LV[PR.lv-1][0]+':</b> '+TIPS[PR.lv].join(" ")+'</div><div class="tools"><button id="tts" class="pri">Nghe đọc</button><button id="chb" class="pri">Chế độ thử thách</button></div><p class="note" id="hint">Bấm vào một câu để thử đoán nghĩa trước, rồi mới xem bản dịch. Bấm từ tô vàng để xem nghĩa.</p><article id="art"><div id="txt">'+body(0)+'</div></article><div class="panel" id="pn" role="status"></div><div id="chk" style="display:none;margin-top:10px"><button id="ckb">Kiểm tra đáp án</button> <span id="ckr" class="note"></span></div>'+
+ '<button id="fin" class="btn pri" style="margin-top:18px">Mình đọc xong rồi</button><div id="rw"></div>'+
+ '<h2>Thẻ từ vựng</h2><button class="fc" id="fc"></button><div class="tools"><button id="fp">← Trước</button><button id="fn">Tiếp →</button><span class="note" id="fcn"></span></div>'+
+ '<h2>Bài tập nhỏ</h2><div id="ex"></div><p id="exr" class="done"></p>'+
+ '<h2>Chú thích văn hóa</h2>'+PR.CU.map(function(c){return '<details><summary>'+c[0]+'</summary><p>'+c[1]+'</p></details>'}).join("")+'<h2>Đáp án bài tập nhỏ</h2><details><summary>Bấm để xem đáp án</summary>'+PR.EX.map(function(q,i){return '<p><b>'+(i+1)+'.</b> '+q[1]+' → <b>'+q[2][q[3]]+'</b>'+(q[4]?'<br><span class="note">'+q[4]+'</span>':'')+'</p>'}).join("")+'</details>'+donate();
+ app.innerHTML=h;wire(keys)}
+function wire(keys){
+ var pn=document.getElementById("pn"),art=document.getElementById("art");
+ function card(){var w=keys[state.fc];var im=PR.IMG&&PR.IMG[w]?'<img src="'+PR.IMG[w]+'" alt="'+w+'" style="max-height:90px;max-width:100%;border-radius:8px;display:block;margin:0 auto 6px">':"";document.getElementById("fc").innerHTML=im+(state.flip?w+'<small>'+PR.V[w]+'</small>':w+'<small>Bấm để lật thẻ</small>');document.getElementById("fcn").textContent=(state.fc+1)+"/"+keys.length}
+ card();document.getElementById("fc").onclick=function(){state.flip^=1;card()};
+ document.getElementById("fn").onclick=function(){state.fc=(state.fc+1)%keys.length;state.flip=0;card()};
+ document.getElementById("fp").onclick=function(){state.fc=(state.fc+keys.length-1)%keys.length;state.flip=0;card()};
+ function pick(e){if(state.ch)return;var w=e.target.getAttribute&&e.target.getAttribute("data-w");
+  if(w){pn.innerHTML='<b>'+w+'</b> — '+PR.V[w.toLowerCase()];pn.className="panel on";return}
+  var s=e.target.closest&&e.target.closest(".s");if(!s)return;var d=PR.P[s.dataset.p][s.dataset.s];
+  [].forEach.call(art.querySelectorAll(".s.on"),function(x){x.className="s"});s.className="s on";
+  pn.innerHTML='Bạn đoán câu này nghĩa là gì? Thử nghĩ trước, rồi bấm xem.<br><button data-a="vi">Xem bản dịch</button><button data-a="gr">Giải thích ngữ pháp</button><p id="ans"></p>';pn.className="panel on";pn._d=d}
+ art.addEventListener("click",pick);
+ art.addEventListener("keydown",function(e){if(e.key==="Enter")pick(e)});
+ pn.addEventListener("click",function(e){var a=e.target.getAttribute("data-a");if(a&&pn._d)document.getElementById("ans").textContent=a==="vi"?pn._d[1]:pn._d[2]});
+ document.getElementById("chb").onclick=function(){state.ch^=1;this.textContent=state.ch?"Thoát thử thách":"Chế độ thử thách";pn.className="panel";
+  document.getElementById("txt").innerHTML=body(state.ch);document.getElementById("chk").style.display=state.ch?"block":"none";art.className=state.ch?"ch":"";
+  document.getElementById("hint").textContent=state.ch?"Điền các từ còn thiếu, không có bản dịch hay gợi ý. Đồng hồ vẫn chạy.":"Bấm vào một câu để thử đoán nghĩa trước, rồi mới xem bản dịch. Bấm từ tô vàng để xem nghĩa."};
+ document.getElementById("ckb").onclick=function(){var ins=art.querySelectorAll(".cl"),ok=0;[].forEach.call(ins,function(i){var g=i.value.trim().toLowerCase()===i.dataset.a;i.className="cl "+(g?"ok":"no");if(g)ok++;else i.placeholder=i.dataset.a});document.getElementById("ckr").textContent="Đúng "+ok+"/"+ins.length};
+ document.getElementById("tts").onclick=function(){if(!window.speechSynthesis)return;if(speechSynthesis.speaking){speechSynthesis.cancel();this.textContent="Nghe đọc";return}var u=new SpeechSynthesisUtterance(words());u.lang="en-GB";u.rate=.85;speechSynthesis.speak(u);this.textContent="Dừng"};
+ var ex=document.getElementById("ex"),sc=0,n=0;PR.EX.forEach(function(q){var d=document.createElement("div");d.className="q";d.innerHTML='<p>'+q[0]+': '+q[1]+'</p><div class="opts"></div>';var o=d.lastChild;
+  q[2].forEach(function(t,i){var b=document.createElement("button");b.textContent=t;b.onclick=function(){if(o.dataset.a)return;o.dataset.a=1;n++;if(i===q[3]){b.className="ok";sc++}else{b.className="no";o.children[q[3]].className="ok"}
+   if(n===PR.EX.length)document.getElementById("exr").textContent="Bạn đúng "+sc+"/"+PR.EX.length+"."};o.appendChild(b)});ex.appendChild(d)});
+ document.getElementById("fin").onclick=finish}
+function finish(){var mins=Math.max((Date.now()-T0)/60000,.1),wc=words().split(" ").length,wpm=Math.round(wc/mins);
+ var hist=J("wpm",[]),prev=hist.length?hist[hist.length-1].wpm:null;hist.push({id:PR.id,wpm:wpm,d:today()});ls("wpm",JSON.stringify(hist.slice(-30)));
+ var d=days();if(d.indexOf(today())<0){d.push(today());ls("days",JSON.stringify(d.slice(-400)))}ls("done:"+PR.id,"1");
+ var nx=BK.filter(function(b){return b.ok&&!isDone(b.id)&&b.id!==PR.id})[0],stk=streak(),msg=["Giỏi quá, thỏ con vỗ tay!","Một trang nữa đã xong!","Đọc đều mỗi ngày là bí quyết đó!"][stk%3];
+ var cmp=prev?(wpm>=prev?" Nhanh hơn lần trước ("+prev+" từ/phút).":" Lần trước là "+prev+" từ/phút, cứ từ từ nhé."):" Đây là mốc đầu tiên của bạn.";
+ document.getElementById("rw").innerHTML='<div class="reward"><div class="big">🐰🎉</div><h2 style="margin:8px 0">'+msg+'</h2><p>Chuỗi hiện tại: '+stk+' ngày. Tốc độ đọc: <b>'+wpm+' từ/phút</b>.'+cmp+'</p><p class="note">Mục tiêu nhỏ cho lần sau: thêm 5 từ/phút.</p><p>'+(nx?'Gợi ý bài tiếp theo: <a href="#'+nx.id+'">'+nx.t+'</a>':'Bài tiếp theo cùng cấp sắp có. Quay lại <a href="#home">trang chủ</a> xem bài mới nhé.')+'</p></div>';
+ document.getElementById("rw").scrollIntoView({behavior:"smooth"})}
+function route(){var h=location.hash.slice(1);if(window.speechSynthesis)speechSynthesis.cancel();
+ nav(h);if(LS[h]){PR=LS[h];read();scrollTo(0,0)}else if(h==="wotd"){wotd();scrollTo(0,0)}else if(ARTS[h]){arts(h);scrollTo(0,0)}else if(/^level-\d$/.test(h)){level(+h.slice(6));scrollTo(0,0)}else{home();var el=h&&document.getElementById(h);if(el)el.scrollIntoView();else scrollTo(0,0)}}
+document.getElementById("sform").onsubmit=function(e){e.preventDefault();var q=document.getElementById("q").value.trim();if(q)results(q)};function boot(){var names=MANIFEST.lessons||[],left=names.length;
+ function done(){BK=names.filter(function(x){return LS[x]}).map(function(x){var L=LS[x];return {id:L.id,lv:L.lv,t:L.title,a:L.author,m:L.m,ok:1}}).concat((MANIFEST.soon||[]).map(function(x,i){return {id:"soon-"+i,lv:x.lv,t:x.t,a:x.a,m:x.m}}));route()}
+ if(window.BUNDLED||!left){done();return}
+ names.forEach(function(x){var s=document.createElement("script");s.src="data/lessons/"+x+".js";s.onload=s.onerror=function(){if(--left===0)done()};document.head.appendChild(s)})}
+addEventListener("hashchange",route);if(!window.BUNDLED)boot();
+document.getElementById("theme").onclick=function(){var r=document.documentElement,d=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);r.setAttribute("data-theme",d?"light":"dark")};
