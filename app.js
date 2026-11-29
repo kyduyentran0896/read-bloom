@@ -2,7 +2,19 @@
 var PLANTS=["<svg class=\"plant\" viewBox=\"0 0 100 70\" aria-hidden=\"true\"><path class=\"sm\" d=\"M50 70V36\"/><path class=\"lf\" d=\"M50 52q-20-2-24-22 20 0 24 22z\"/><path class=\"lf\" d=\"M50 46q18-2 22-20-18 0-22 20z\"/><circle class=\"pb p1\" cx=\"50\" cy=\"30\" r=\"6.5\"/></svg>", "<svg class=\"plant\" viewBox=\"0 0 100 110\" aria-hidden=\"true\"><path class=\"sm\" d=\"M50 110V42\"/><path class=\"lf\" d=\"M50 88q-20-2-26-22 20 0 26 22z\"/><path class=\"lf\" d=\"M50 76q18-2 24-20-18 0-24 20z\"/><g transform=\"translate(50 32)\"><ellipse class=\"pb p2\" cx=\"0\" cy=\"-9\" rx=\"3.6\" ry=\"6.5\" transform=\"rotate(0)\"/><ellipse class=\"pb p2\" cx=\"0\" cy=\"-9\" rx=\"3.6\" ry=\"6.5\" transform=\"rotate(45)\"/><ellipse class=\"pb p2\" cx=\"0\" cy=\"-9\" rx=\"3.6\" ry=\"6.5\" transform=\"rotate(90)\"/><ellipse class=\"pb p2\" cx=\"0\" cy=\"-9\" rx=\"3.6\" ry=\"6.5\" transform=\"rotate(135)\"/><ellipse class=\"pb p2\" cx=\"0\" cy=\"-9\" rx=\"3.6\" ry=\"6.5\" transform=\"rotate(180)\"/><ellipse class=\"pb p2\" cx=\"0\" cy=\"-9\" rx=\"3.6\" ry=\"6.5\" transform=\"rotate(225)\"/><ellipse class=\"pb p2\" cx=\"0\" cy=\"-9\" rx=\"3.6\" ry=\"6.5\" transform=\"rotate(270)\"/><ellipse class=\"pb p2\" cx=\"0\" cy=\"-9\" rx=\"3.6\" ry=\"6.5\" transform=\"rotate(315)\"/></g><circle class=\"ct\" cx=\"50\" cy=\"32\" r=\"5.5\"/></svg>", "<svg class=\"plant\" viewBox=\"0 0 100 150\" aria-hidden=\"true\"><path class=\"sm\" d=\"M50 150V52\"/><path class=\"lf\" d=\"M50 122q-24-6-28-32 26 4 28 32z\"/><path class=\"lf\" d=\"M50 104q22-6 26-30-24 4-26 30z\"/><path class=\"pb p3\" d=\"M34 14V34Q34 52 50 52Q66 52 66 34V14L58 24L50 10L42 24Z\"/></svg>", "<svg class=\"plant\" viewBox=\"0 0 100 190\" aria-hidden=\"true\"><path class=\"sm\" d=\"M50 190V22\"/><path class=\"lf p4\" d=\"M50 170 q-17-2-21-17 17 0 21 17z\"/><path class=\"lf p4\" d=\"M50 162 q17-2 21-17-17 0-21 17z\"/><path class=\"lf p4\" d=\"M50 148 q-17-2-21-17 17 0 21 17z\"/><path class=\"lf p4\" d=\"M50 140 q17-2 21-17-17 0-21 17z\"/><path class=\"lf p4\" d=\"M50 126 q-17-2-21-17 17 0 21 17z\"/><path class=\"lf p4\" d=\"M50 118 q17-2 21-17-17 0-21 17z\"/><path class=\"lf p4\" d=\"M50 104 q-17-2-21-17 17 0 21 17z\"/><path class=\"lf p4\" d=\"M50 96 q17-2 21-17-17 0-21 17z\"/><path class=\"lf p4\" d=\"M50 82 q-17-2-21-17 17 0 21 17z\"/><path class=\"lf p4\" d=\"M50 74 q17-2 21-17-17 0-21 17z\"/><path class=\"lf p4\" d=\"M50 60 q-17-2-21-17 17 0 21 17z\"/><path class=\"lf p4\" d=\"M50 52 q17-2 21-17-17 0-21 17z\"/><ellipse class=\"lf p4\" cx=\"50\" cy=\"30\" rx=\"6\" ry=\"11\"/><circle class=\"pb p1\" cx=\"50\" cy=\"13\" r=\"6\"/></svg>", "<svg class=\"plant\" viewBox=\"0 0 100 230\" aria-hidden=\"true\"><path class=\"sm\" d=\"M50 230V56\"/><path class=\"lf\" d=\"M50 205q-24-8-32-42 26 10 32 42z\"/><path class=\"lf\" d=\"M50 180q24-8 32-40-26 8-32 40z\"/><g transform=\"translate(50 36)\"><ellipse class=\"pb p5\" cx=\"0\" cy=\"-12\" rx=\"2.8\" ry=\"11\" transform=\"rotate(0)\"/><ellipse class=\"pb p5\" cx=\"0\" cy=\"-12\" rx=\"2.8\" ry=\"11\" transform=\"rotate(30)\"/><ellipse class=\"pb p5\" cx=\"0\" cy=\"-12\" rx=\"2.8\" ry=\"11\" transform=\"rotate(60)\"/><ellipse class=\"pb p5\" cx=\"0\" cy=\"-12\" rx=\"2.8\" ry=\"11\" transform=\"rotate(90)\"/><ellipse class=\"pb p5\" cx=\"0\" cy=\"-12\" rx=\"2.8\" ry=\"11\" transform=\"rotate(120)\"/><ellipse class=\"pb p5\" cx=\"0\" cy=\"-12\" rx=\"2.8\" ry=\"11\" transform=\"rotate(150)\"/><ellipse class=\"pb p5\" cx=\"0\" cy=\"-12\" rx=\"2.8\" ry=\"11\" transform=\"rotate(180)\"/><ellipse class=\"pb p5\" cx=\"0\" cy=\"-12\" rx=\"2.8\" ry=\"11\" transform=\"rotate(210)\"/><ellipse class=\"pb p5\" cx=\"0\" cy=\"-12\" rx=\"2.8\" ry=\"11\" transform=\"rotate(240)\"/><ellipse class=\"pb p5\" cx=\"0\" cy=\"-12\" rx=\"2.8\" ry=\"11\" transform=\"rotate(270)\"/><ellipse class=\"pb p5\" cx=\"0\" cy=\"-12\" rx=\"2.8\" ry=\"11\" transform=\"rotate(300)\"/><ellipse class=\"pb p5\" cx=\"0\" cy=\"-12\" rx=\"2.8\" ry=\"11\" transform=\"rotate(330)\"/></g><circle class=\"dk\" cx=\"50\" cy=\"36\" r=\"6.5\"/></svg>"];
 var LS={},BK=[],PR=null;function addLesson(o){LS[o.id]=o}
 function wtd(){var d=new Date();return WOTD[Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%WOTD.length]}
-function wcard(){var w=wtd();return '<div class="wc"><p class="wd"><b>Word of the Day:</b> '+new Date().toLocaleDateString("en-US",{month:"long",day:"numeric"})+'</p><div class="ww"><span class="wword2">'+w.w+'</span><svg class="spk2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><p class="wmeta">'+w.pos+'<span class="bar"></span><i>'+w.pron+'</i></p><p class="wdef">'+w.en+'</p><p class="wex"><span class="sl">Ex:</span> '+w.ex+'</p><a href="#wotd"><small>Xem đầy đủ ›</small></a></div>'}
+function wcard() {
+  var w = wtd();
+  return '<div class="wc">' +
+    '<p class="wd"><b>Word of the Day:</b> ' + new Date().toLocaleDateString("en-US", {month: "long", day: "numeric"}) + '</p>' +
+    '<div class="ww"><span class="wword2">' + w.w + '</span>' +
+    '<button class="spk" id="hsay" type="button" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>' +
+    '</div>' +
+    '<p class="wmeta">' + w.pos + '<span class="bar"></span><i>' + w.pron + '</i></p>' +
+    '<p class="wdef">' + w.en + '</p>' +
+    '<p class="wex"><span class="sl">Ex:</span> ' + w.ex + '</p>' +
+    '<a href="#wotd" style="text-decoration:none"><small>Xem đầy đủ ›</small></a>' +
+    '</div>';
+}
 function nav(h) {
   var base = h.split("/")[0];
   var L = [["home", "Practice Reading"], ["wotd", "Word of the Day"]];
@@ -82,10 +94,32 @@ function isDone(id){return ls("done:"+id)==="1"}
 function words(){return PR.P.map(function(p){return p.map(function(s){return s[0]}).join(" ")}).join(" ").replace(/\[\[|\]\]/g,"")}
 function chips(){var d=days().indexOf(today())>=0;return '<div class="goal"><span class="chip">🔥 Chuỗi '+streak()+' ngày</span><span class="chip">'+(d?'✅ Hôm nay đã đọc':'🎯 Mục tiêu hôm nay: đọc 1 bài')+'</span></div>'}
 function bookItem(b){var tg=b.ok?(isDone(b.id)?'<span class="done">Đã đọc ✓</span>':'<span>'+b.m+' phút</span>'):'<span>Sắp có</span>';return (b.ok?'<a class="item" href="#'+b.id+'">':'<div class="item lock">')+'<div><strong>'+b.t+'</strong><br><span>'+b.a+'</span></div>'+tg+(b.ok?'</a>':'</div>')}
-function home(){var h='<h1 class="ctr">Your daily space to read, discover, and grow.</h1><p class="lead ctr">Bạn hãy chọn bậc đọc phù hợp với bản thân. Khi đọc, bạn có thể bấm vào câu hoặc từ để xem gợi ý. Nếu thấy dễ hoặc đã có tiến bộ, hãy bước lên bậc tiếp theo nhé!</p><div class="wcw">'+wcard()+'</div><div class="goalc">'+chips()+'</div><div class="hm"><nav class="stairs">';
- LV.forEach(function(l,i){h+='<a class="step" href="#level-'+(i+1)+'" style="--c:var(--s'+(i+1)+');--tc:var(--t'+(i+1)+')">'+PLANTS[i]+'<span class="pot"><b>'+l[0]+'</b><small>'+l[1]+'</small></span></a>'});h+='</nav>';
- LV.forEach(function(l,i){var bs=BK.filter(function(b){return b.lv===i+1});h+='<div class="fold" style="--c:var(--s'+(i+1)+');--tc:var(--t'+(i+1)+')"><h2 class="lvh"><span>'+l[0]+'</span><span class="bead">'+l[1]+'</span></h2><div class="fbody"><div class="list">';bs.slice(0,3).forEach(function(b){h+=bookItem(b)});h+='</div><p class="more"><a class="seebtn" href="#level-'+(i+1)+'">Xem tất cả bài '+l[0]+' ›</a></p></div></div>'});
- app.innerHTML=h+'</div>'+donate()}
+function home() {
+  var h = '<h1 class="ctr">Your daily space to read, discover, and grow.</h1><p class="lead ctr">Bạn hãy chọn bậc đọc phù hợp với bản thân. Khi đọc, bạn có thể bấm vào câu hoặc từ để xem gợi ý. Nếu thấy dễ hoặc đã có tiến bộ, hãy bước lên bậc tiếp theo nhé!</p><div class="wcw">' + wcard() + '</div><div class="goalc">' + chips() + '</div><div class="hm"><nav class="stairs">';
+  LV.forEach(function(l, i) {
+    h += '<a class="step" href="#level-' + (i + 1) + '" style="--c:var(--s' + (i + 1) + ');--tc:var(--t' + (i + 1) + ')">' + PLANTS[i] + '<span class="pot"><b>' + l[0] + '</b><small>' + l[1] + '</small></span></a>';
+  });
+  h += '</nav>';
+  LV.forEach(function(l, i) {
+    var bs = BK.filter(function(b) { return b.lv === i + 1; });
+    h += '<div class="fold" style="--c:var(--s' + (i + 1) + ');--tc:var(--t' + (i + 1) + ')"><h2 class="lvh"><span>' + l[0] + '</span><span class="bead">' + l[1] + '</span></h2><div class="fbody"><div class="list">';
+    bs.slice(0, 3).forEach(function(b) { h += bookItem(b); });
+    h += '</div><p class="more"><a class="seebtn" href="#level-' + (i + 1) + '">Xem tất cả bài ' + l[0] + ' ›</a></p></div></div>';
+  });
+  app.innerHTML = h + '</div>' + donate();
+  var btn = document.getElementById("hsay");
+  if (btn) {
+    btn.onclick = function() {
+      if (window.speechSynthesis) {
+        speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(wtd().w);
+        u.lang = "en-US";
+        u.rate = 0.8;
+        speechSynthesis.speak(u);
+      }
+    };
+  }
+}
 function level(n){var l=LV[n-1],bs=BK.filter(function(b){return b.lv===n}),h='<p class="note" style="margin-top:26px"><a href="#home">← Trang chủ</a></p><h1 style="margin-top:8px">'+l[0]+' <span class="bead">'+l[1]+'</span></h1><p class="note">'+bs.length+' bài đọc</p><div class="list">';bs.forEach(function(b){h+=bookItem(b)});app.innerHTML=h+'</div>'+donate()}
 var CUP='<svg class="cup" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 6c-2 3 2 4 0 8M24 4c-2 3 2 4 0 9"/><path class="f" d="M9 21h26v9c0 6-5 11-13 11S9 36 9 30z"/><path d="M35 24h3a5 5 0 0 1 0 10h-4"/></svg>';function donate(){return '<section class="donate">'+CUP+'<p>'+SETTINGS.donateText+'</p><details class="qrbox"><summary class="btn">Ủng hộ tác giả</summary><img class="qr" src="'+SETTINGS.qr+'" alt="Mã QR ủng hộ ReadBloom" width="260" height="260"><p class="note">'+SETTINGS.qrNote+'</p></details><p class="note" style="margin-top:12px">'+SETTINGS.footNote+'</p></section>'}
 function body(ch){var n=0,h="";PR.P.forEach(function(p,pi){h+='<p class="para">';p.forEach(function(s,si){var t=s[0];
