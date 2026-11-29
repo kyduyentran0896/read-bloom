@@ -77,6 +77,7 @@ function finish(){var mins=Math.max((Date.now()-T0)/60000,.1),wc=words().split("
  document.getElementById("rw").scrollIntoView({behavior:"smooth"})}
 function route(){var h=location.hash.slice(1);if(window.speechSynthesis)speechSynthesis.cancel();
  nav(h);if(LS[h]){PR=LS[h];read();scrollTo(0,0)}else if(h==="wotd"){wotd();scrollTo(0,0)}else if(ARTS[h]){arts(h);scrollTo(0,0)}else if(/^(idiom|slang)\/\d+$/.test(h)){var p=h.split("/");arts(p[0],+p[1]);scrollTo(0,0)}
+else if(/^(idiom|slang)\/\d+$/.test(h)){var p=h.split("/");arts(p[0],+p[1]);scrollTo(0,0)}
 else if(/^level-\d$/.test(h)){level(+h.slice(6));scrollTo(0,0)}else{home();var el=h&&document.getElementById(h);if(el)el.scrollIntoView();else scrollTo(0,0)}}
 document.getElementById("sform").onsubmit=function(e){e.preventDefault();var q=document.getElementById("q").value.trim();if(q)results(q)};function boot(){var names=MANIFEST.lessons||[],left=names.length;
  function done(){BK=names.filter(function(x){return LS[x]}).map(function(x){var L=LS[x];return {id:L.id,lv:L.lv,t:L.title,a:L.author,m:L.m,ok:1}}).concat((MANIFEST.soon||[]).map(function(x,i){return {id:"soon-"+i,lv:x.lv,t:x.t,a:x.a,m:x.m}}));route()}
