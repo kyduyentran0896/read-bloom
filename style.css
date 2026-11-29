@@ -71,3 +71,11 @@ main:has(#art) > .lead {
 main:has(#art) > .goal {
   justify-content: center;
 }
+/* Tăng cỡ chữ dòng Word of the Day và ngày tháng ở trang chủ */
+.wc .wd {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+.wc .wd b {
+  padding: 3px 10px;
+}
