@@ -3,13 +3,56 @@ var PLANTS=["<svg class=\"plant\" viewBox=\"0 0 100 70\" aria-hidden=\"true\"><p
 var LS={},BK=[],PR=null;function addLesson(o){LS[o.id]=o}
 function wtd(){var d=new Date();return WOTD[Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%WOTD.length]}
 function wcard(){var w=wtd();return '<div class="wc"><p class="wd"><b>Word of the Day:</b> '+new Date().toLocaleDateString("en-US",{month:"long",day:"numeric"})+'</p><div class="ww"><span class="wword2">'+w.w+'</span><svg class="spk2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><p class="wmeta">'+w.pos+'<span class="bar"></span><i>'+w.pron+'</i></p><p class="wdef">'+w.en+'</p><p class="wex"><span class="sl">Ex:</span> '+w.ex+'</p><a href="#wotd"><small>Xem đầy đủ ›</small></a></div>'}
-function nav(h){var base=h.split("/")[0],L=[["home","Practice Reading"],["wotd","Word of the Day"]],R=[["idiom","Idiom"],["slang","Slang"]];function f(a){return a.map(function(c){var on=(c[0]==="home"&&!CATS[base]&&base!=="search")||base===c[0];return '<a href="#'+c[0]+'"'+(on?' class="on"':'')+'>'+c[1]+'</a>'}).join("")}document.getElementById("catsL").innerHTML=f(L);document.getElementById("catsR").innerHTML=f(R)}
+function nav(h) {
+  var base = h.split("/")[0];
+  var L = [["home", "Practice Reading"], ["wotd", "Word of the Day"]];
+  var R = [["idiom", "Idiom"], ["slang", "Slang"]];
+  function f(a) {
+    return a.map(function(c) {
+      var on = (c[0] === "home" && !CATS[base] && base !== "search") || base === c[0];
+      return '<a href="#' + c[0] + '"' + (on ? ' class="on"' : '') + '>' + c[1] + '</a>';
+    }).join("");
+  }
+  document.getElementById("catsL").innerHTML = f(L);
+  document.getElementById("catsR").innerHTML = f(R);
+}
 var WIMG='<svg viewBox="0 0 220 150" aria-hidden="true"><rect class="pg" x="10" y="20" width="95" height="110" rx="6"/><rect class="pg" x="115" y="20" width="95" height="110" rx="6"/><path class="ln2" d="M24 48h66M24 66h66M24 84h50M130 48h66M130 66h66M130 84h50"/><path class="bk" d="M178 20v34l8-7 8 7V20z"/><path class="sp" d="M110 4l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/></svg>';
 function wotd(){var w=wtd(),h='<div class="wh"><p class="wd"><b>Word of the Day:</b> '+new Date().toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})+'</p><div class="ww"><h1 class="wword">'+w.w+'</h1><button class="spk" id="wsay" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><p class="wmeta">'+w.pos+'<span class="bar"></span><i>'+w.pron+'</i><span class="bar"></span>'+w.lv+'</p></div><h2>What it Means</h2><div class="wg"><div><p class="wdef">'+w.en+'</p><p class="wvi">'+w.vi+'</p><p class="wex"><span class="sl">Ex:</span> '+w.ex+'</p><p class="wexvi">'+w.exvi+'</p><p class="note">'+w.note+'</p><a class="seebtn" target="_blank" rel="noopener" href="https://dictionary.cambridge.org/dictionary/english/'+w.w+'">Xem trên Cambridge Dictionary ›</a></div><div class="wimg">'+(w.img?'<img src="'+w.img+'" alt="'+w.w+'">':WIMG)+'</div></div>'+(w.dyk?'<h2>Did You Know?</h2><p class="dyk">'+w.dyk+'</p><p class="note">Nguồn gốc từ theo từ nguyên học, bạn nên đối chiếu thêm với từ điển.</p>':'')+'<h2>More Words</h2><div class="list">';
  WOTD.forEach(function(x){if(x!==w)h+='<div class="item"><div><strong>'+x.w+'</strong> <span>'+x.pos+' · '+x.lv+'</span><br><span>'+x.vi+'</span></div></div>'});
  app.innerHTML=h+'</div>'+donate();document.getElementById("wsay").onclick=function(){if(window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(w.w);u.lang="en-US";u.rate=.8;speechSynthesis.speak(u)}}}
 var BUB='<svg viewBox="0 0 220 150" aria-hidden="true"><path class="pg" d="M20 15h180a12 12 0 0 1 12 12v70a12 12 0 0 1-12 12H90l-34 26v-26H20a12 12 0 0 1-12-12V27a12 12 0 0 1 12-12z"/><path class="ln2" d="M40 48h140M40 68h140M40 88h90"/><path class="sp" d="M190 8l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg>';
-function arts(k,idx){var c=CATS[k],list=ARTS[k];if(idx!==undefined&&list[idx]){var a=list[idx],h='<p class="note" style="margin-top:26px"><a href="#'+k+'">← Tất cả '+c.n+'</a></p><article><div class="wg"><div><h1 style="margin-top:0">'+a.t+'</h1><p><b>'+a.vi+'</b></p><p>'+a.story+'</p><p class="para" style="font-size:18px">'+a.ex+'</p><p class="note">'+a.note+'</p></div><div class="wimg">'+(a.img?'<img src="'+a.img+'" alt="'+a.t+'">':BUB)+'</div></div></article><h2>More '+c.n+'s</h2><div class="list">';list.forEach(function(x,i){if(i!==idx)h+='<a class="item" href="#'+k+'/'+i+'"><div class="ilf">'+(x.img?'<img class="thumb" src="'+x.img+'" alt="'+x.t+'">':'<div class="thumb">'+BUB+'</div>')+'<div><strong>'+x.t+'</strong><br><span>'+x.vi+'</span></div></div><span>Đọc ›</span></a>'});app.innerHTML=h+'</div>'+donate();return}var h='<h1>'+c.n+'</h1><p class="lead">'+c.d+'</p><div class="list">';list.forEach(function(a,i){h+='<a class="item" href="#'+k+'/'+i+'"><div class="ilf">'+(a.img?'<img class="thumb" src="'+a.img+'" alt="'+a.t+'">':'<div class="thumb">'+BUB+'</div>')+'<div><strong>'+a.t+'</strong><br><span>'+a.vi+'</span></div></div><span>Đọc ›</span></a>'});app.innerHTML=h+'</div>'+donate()}
+function arts(k, idx) {
+  var c = CATS[k];
+  var list = ARTS[k];
+  if (idx !== undefined && list[idx]) {
+    var a = list[idx];
+    var h = '<p class="note" style="margin-top:26px"><a href="#' + k + '">← Tất cả ' + c.n + '</a></p>' +
+      '<article><div class="wg"><div>' +
+      '<h1 style="margin-top:0">' + a.t + '</h1>' +
+      '<p><b>' + a.vi + '</b></p>' +
+      '<p>' + a.story + '</p>' +
+      '<p class="para" style="font-size:18px">' + a.ex + '</p>' +
+      '<p class="note">' + a.note + '</p>' +
+      '</div><div class="wimg">' + (a.img ? '<img src="' + a.img + '" alt="' + a.t + '">' : BUB) + '</div></div></article>' +
+      '<h2>More ' + c.n + 's</h2><div class="list">';
+    list.forEach(function(x, i) {
+      if (i !== idx) {
+        h += '<a class="item" href="#' + k + '/' + i + '"><div class="ilf">' +
+          (x.img ? '<img class="thumb" src="' + x.img + '" alt="' + x.t + '">' : '<div class="thumb">' + BUB + '</div>') +
+          '<div><strong>' + x.t + '</strong><br><span>' + x.vi + '</span></div></div><span>Đọc ›</span></a>';
+      }
+    });
+    app.innerHTML = h + '</div>' + donate();
+    return;
+  }
+  var h = '<h1>' + c.n + '</h1><p class="lead">' + c.d + '</p><div class="list">';
+  list.forEach(function(a, i) {
+    h += '<a class="item" href="#' + k + '/' + i + '"><div class="ilf">' +
+      (a.img ? '<img class="thumb" src="' + a.img + '" alt="' + a.t + '">' : '<div class="thumb">' + BUB + '</div>') +
+      '<div><strong>' + a.t + '</strong><br><span>' + a.vi + '</span></div></div><span>Đọc ›</span></a>';
+  });
+  app.innerHTML = h + '</div>' + donate();
+}
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d")}
 function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function IDX(){var r=[];BK.forEach(function(b){r.push({t:b.t,s:b.a+" · bài đọc",h:b.ok?"#"+b.id:null,k:b.a})});
@@ -75,10 +118,34 @@ function finish(){var mins=Math.max((Date.now()-T0)/60000,.1),wc=words().split("
  var cmp=prev?(wpm>=prev?" Nhanh hơn lần trước ("+prev+" từ/phút).":" Lần trước là "+prev+" từ/phút, cứ từ từ nhé."):" Đây là mốc đầu tiên của bạn.";
  document.getElementById("rw").innerHTML='<div class="reward"><div class="big">🐰🎉</div><h2 style="margin:8px 0">'+msg+'</h2><p>Chuỗi hiện tại: '+stk+' ngày. Tốc độ đọc: <b>'+wpm+' từ/phút</b>.'+cmp+'</p><p class="note">Mục tiêu nhỏ cho lần sau: thêm 5 từ/phút.</p><p>'+(nx?'Gợi ý bài tiếp theo: <a href="#'+nx.id+'">'+nx.t+'</a>':'Bài tiếp theo cùng cấp sắp có. Quay lại <a href="#home">trang chủ</a> xem bài mới nhé.')+'</p></div>';
  document.getElementById("rw").scrollIntoView({behavior:"smooth"})}
-function route(){var h=location.hash.slice(1);if(window.speechSynthesis)speechSynthesis.cancel();
- nav(h);if(LS[h]){PR=LS[h];read();scrollTo(0,0)}else if(h==="wotd"){wotd();scrollTo(0,0)}else if(ARTS[h]){arts(h);scrollTo(0,0)}else if(/^(idiom|slang)\/\d+$/.test(h)){var p=h.split("/");arts(p[0],+p[1]);scrollTo(0,0)}
-else if(/^(idiom|slang)\/\d+$/.test(h)){var p=h.split("/");arts(p[0],+p[1]);scrollTo(0,0)}
-else if(/^level-\d$/.test(h)){level(+h.slice(6));scrollTo(0,0)}else{home();var el=h&&document.getElementById(h);if(el)el.scrollIntoView();else scrollTo(0,0)}}
+function route() {
+  var h = location.hash.slice(1);
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  nav(h);
+  if (LS[h]) {
+    PR = LS[h];
+    read();
+    scrollTo(0, 0);
+  } else if (h === "wotd") {
+    wotd();
+    scrollTo(0, 0);
+  } else if (ARTS[h]) {
+    arts(h);
+    scrollTo(0, 0);
+  } else if (/^(idiom|slang)\/\d+$/.test(h)) {
+    var p = h.split("/");
+    arts(p.shift(), +p.shift());
+    scrollTo(0, 0);
+  } else if (/^level-\d$/.test(h)) {
+    level(+h.slice(6));
+    scrollTo(0, 0);
+  } else {
+    home();
+    var el = h && document.getElementById(h);
+    if (el) el.scrollIntoView();
+    else scrollTo(0, 0);
+  }
+}
 document.getElementById("sform").onsubmit=function(e){e.preventDefault();var q=document.getElementById("q").value.trim();if(q)results(q)};function boot(){var names=MANIFEST.lessons||[],left=names.length;
  function done(){BK=names.filter(function(x){return LS[x]}).map(function(x){var L=LS[x];return {id:L.id,lv:L.lv,t:L.title,a:L.author,m:L.m,ok:1}}).concat((MANIFEST.soon||[]).map(function(x,i){return {id:"soon-"+i,lv:x.lv,t:x.t,a:x.a,m:x.m}}));route()}
  if(window.BUNDLED||!left){done();return}
