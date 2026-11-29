@@ -58,3 +58,4 @@ details{background:var(--sf);border:1px solid var(--ln);border-radius:10px;paddi
 .plant .sm{fill:none;stroke:#4f6b3a;stroke-width:3;stroke-linecap:round}.plant .lf{fill:#9db36a;stroke:#3f5a2e;stroke-width:1.3;stroke-linejoin:round}.plant .pb,.plant .ct,.plant .dk{stroke:#3c4a35;stroke-width:1.3;stroke-linejoin:round}.plant .ct{fill:#e08a4d}.plant .dk{fill:#4a3326}.plant .p1{fill:var(--s1)}.plant .p2{fill:var(--s2)}.plant .p3{fill:var(--s3)}.plant .p4{fill:var(--s4)}.plant .p5{fill:var(--s5)}
 @media(max-width:560px){.stairs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.step{flex:0 0 118px}.step .plant{width:60%}.pot b{font-size:14px}}
 main a{color:var(--hd);text-decoration:none;font-weight:600}main a:hover{text-decoration:underline}
+.wword2,.wword{border-bottom:0!important}
