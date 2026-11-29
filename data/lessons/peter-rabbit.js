@@ -80,16 +80,21 @@ addLesson({
   "camomile":"hoa cúc La Mã",
   "dose":"liều lượng (thuốc, trà)"
  },
- "EX":[
-  ["Đúng hay sai?", "The rabbits lived in a sand-bank underneath a big fir-tree.", ["True", "False"], 0],
-  ["Đúng hay sai?", "Peter lost his jacket and shoes in Mr. McGregor’s garden.", ["True", "False"], 0],
-  ["Chọn từ đúng", "Peter hid inside a ___ in the tool-shed, which had water in it.", ["can", "basket", "wheelbarrow"], 0],
-  ["Chọn từ đúng", "Who helped encourage Peter when he got caught in the gooseberry net?", ["Friendly sparrows", "An old mouse", "A white cat"], 0],
-  ["Chọn từ đúng", "What did Mrs. Rabbit give Peter when he went to bed?", ["Camomile tea", "Bread and milk", "Blackberries"], 0]
+  "EX":[
+  ["Đúng hay sai?", "Mrs. Rabbit warned her children not to go into Mr. McGregor’s garden.", ["True", "False"], 0, "Đúng. Ngay từ đầu truyện, bà thỏ đã dặn các con không được vào vườn ông McGregor vì bố chúng từng gặp nạn ở đó."],
+  ["Đúng hay sai?", "Peter sneezed while hiding underneath a flower-pot in the tool-shed.", ["True", "False"], 1, "Sai. Peter trốn bên trong một chiếc bình tưới nước (can) chứ không phải dưới chậu hoa."],
+  ["Chọn từ đúng", "What got caught on the gooseberry net when Peter tried to run away?", ["The large brass buttons on his jacket", "His long ears", "His basket"], 0, "Những chiếc cúc đồng lớn trên chiếc áo khoác màu xanh của Peter bị mắc chặt vào lưới bọc bụi lý gai."],
+  ["Chọn từ đúng", "Who flew to Peter and encouraged him to exert himself?", ["Friendly sparrows", "An old mouse", "A white cat"], 0, "Vài chú chim sẻ tốt bụng nghe thấy tiếng khóc của Peter đã bay tới và giục cậu cố gắng vùng thoát ra."],
+  ["Chọn từ đúng", "Why couldn't the old mouse answer Peter's question?", ["She had a large pea in her mouth.", "She was fast asleep.", "She was afraid of Mr. McGregor."], 0, "Bà chuột đang ngậm một hạt đậu Hà Lan quá to trong miệng nên không thể nói được, chỉ lắc đầu nhìn Peter."],
+  ["Chọn từ đúng", "What did Peter climb upon to look over the garden and find the gate?", ["A wheelbarrow", "A cucumber frame", "A fir-tree"], 0, "Peter trèo lên một chiếc xe cút kít (wheelbarrow), nhòm qua và nhìn thấy cánh cổng ngay phía sau lưng ông McGregor."],
+  ["Chọn từ đúng", "What did Mr. McGregor do with Peter's lost jacket and shoes?", ["He hung them up for a scarecrow.", "He threw them into the pond.", "He gave them to Mrs. McGregor."], 0, "Ông McGregor treo chiếc áo khoác nhỏ và đôi giày của Peter lên làm bù nhìn để dọa lũ chim sáo đen."],
+  ["Chọn từ đúng", "What did Flopsy, Mopsy, and Cotton-tail have for supper while Peter went to bed?", ["Bread, milk, and blackberries", "Camomile tea and brown bread", "Lettuces and radishes"], 0, "Ba cô thỏ ngoan ngoãn được thưởng thức bánh mì, sữa và quả mâm xôi cho bữa tối, còn Peter phải uống trà hoa cúc đi ngủ sớm."]
  ],
  "CU":[
-  ["Vì sao “bị cho vào bánh nướng”?", "Ngày xưa ở Anh, thịt thỏ là món ăn phổ biến và nông dân thường bắt thỏ vì chúng phá vườn rau. Câu này là lời cảnh báo cho các chú thỏ con, hơi đáng sợ nhưng rất điển hình của truyện thiếu nhi thời đó."],
-  ["Fortnight là bao lâu?", "Đây là từ vựng đặc trưng của tiếng Anh-Anh (viết tắt của 'fourteen nights'), có nghĩa là khoảng thời gian 2 tuần lễ (14 ngày)."],
-  ["Trà hoa cúc (Camomile tea)", "Ở Anh và châu Âu, trà hoa cúc là thức uống thảo mộc truyền thống dùng để làm dịu thần kinh, giảm đau bụng và giúp trẻ em dễ ngủ sau một ngày mệt mỏi."]
+  ["Vì sao “bị cho vào bánh nướng”?", "Ngày xưa ở vùng nông thôn nước Anh, thịt thỏ là món ăn phổ biến và nông dân thường bẫy thỏ vì chúng hay phá hoại vườn rau. Lời dặn này mang màu sắc răn đe rất đặc trưng của văn học thiếu nhi thời Victoria."],
+  ["Trà hoa cúc (Camomile tea)", "Ở Anh, trà hoa cúc La Mã là bài thuốc dân gian quen thuộc dùng để làm dịu cơn đau bụng (do Peter ăn quá nhiều rau sống) và giúp trẻ em thư giãn, dễ ngủ."],
+  ["Fortnight là bao lâu?", "Đây là từ vựng đặc trưng của tiếng Anh-Anh (viết tắt của 'fourteen nights'), dùng để chỉ khoảng thời gian hai tuần lễ (14 ngày)."],
+  ["Giàn kính dưa chuột (Cucumber frame)", "Là loại khung gỗ có nắp kính đặt sát mặt đất trong các khu vườn cổ điển ở Anh, dùng để giữ ấm và bảo vệ các loại cây ưa nhiệt như dưa chuột khỏi sương giá."],
+  ["Bù nhìn đuổi chim (Scarecrow)", "Nông dân thường dùng quần áo cũ nhồi rơm dựng giữa ruộng vườn để chim chóc tưởng là người thật mà không dám sà xuống ăn hạt giống và rau quả."]
  ]
 });
