@@ -3,7 +3,7 @@ addLesson({
  "lv":1,
  "title":"The Tale of Peter Rabbit",
  "author":"Beatrix Potter",
- "by":"Beatrix Potter, 1902 · trọn vẹn",
+ "by":"Beatrix Potter, 1902 · nội dung đầy đủ",
  "m":6,
  "img":"assets/the-tale-of-peter-rabbit.jpg",
  "P":[
