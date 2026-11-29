@@ -3,7 +3,7 @@ var SETTINGS={
  "qr":"assets/qr.png",
  "donateText":"Trang này miễn phí và không quảng cáo. Nếu thấy hữu ích, bạn có thể mời mình một ly cà phê để mình viết thêm bài.",
  "qrNote":"Quét mã bằng ứng dụng ngân hàng. Cảm ơn bạn rất nhiều!",
- "footNote":"Văn bản gốc từ Project Gutenberg (miền công cộng). Chú thích và bản dịch do English with Kristen biên soạn.<br>© 2026 English with Kristen. Bản dịch, ghi chú, bài tập và thiết kế trang thuộc bản quyền của English with Kristen."
+ "footNote":"Văn bản gốc từ Project Gutenberg (miền công cộng). Chú thích và bản dịch do ReadBloom biên soạn.<br>© 2026 ReadBloom. Bản dịch, ghi chú, bài tập và thiết kế trang thuộc bản quyền của ReadBloom."
 };
 // Các bậc đọc: [tên bậc, mức CEFR]
 var LV=[["Starter", "A1–A2"], ["Elementary", "A2–B1"], ["Intermediate", "B1–B2"], ["Upper-Int.", "B2–C1"], ["Advanced", "C1–C2"]];
