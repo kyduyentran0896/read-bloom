@@ -10,6 +10,6 @@ var MANIFEST = {
     { lv: 2, t: "The Wonderful Wizard of Oz", a: "L. Frank Baum", m: 5 },
     { lv: 3, t: "Alice’s Adventures in Wonderland", a: "Lewis Carroll", m: 8 },
     { lv: 4, t: "The Selfish Giant", a: "Oscar Wilde", m: 6 },
-    { lv: 5, t: "Of Studies", a: "Francis Bacon", m: 4 }
+    { lv: 5, t: "Monday or Tuesday", a: "Virginia Woolf", m: 4 }
   ]
 };
