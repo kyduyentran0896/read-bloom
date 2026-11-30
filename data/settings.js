@@ -1,7 +1,7 @@
 // Cài đặt chung của trang. Sửa nội dung trong dấu nháy kép, không xóa dấu phẩy hay ngoặc.
 var SETTINGS={
  "qr":"assets/qr.png",
- "donateText":"Trang này miễn phí và không quảng cáo. Nếu thấy hữu ích, bạn có thể mời mình một ly cà phê để mình viết thêm bài.",
+ "donateText":"Trang này miễn phí và không quảng cáo. Nếu thấy hữu ích, bạn có thể mời mình một ly cà phê để duy trì và viết thêm bài mới.",
  "qrNote":"Quét mã bằng ứng dụng ngân hàng. Cảm ơn bạn rất nhiều!",
  "footNote":"Văn bản gốc từ Project Gutenberg (miền công cộng). Chú thích và bản dịch do ReadBloom biên soạn.<br>© 2026 ReadBloom. Bản dịch, ghi chú, bài tập và thiết kế trang thuộc bản quyền của ReadBloom."
 };
