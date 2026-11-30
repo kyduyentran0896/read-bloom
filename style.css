@@ -278,3 +278,14 @@ article .cl,
   font-family: inherit;
   font-weight: 400;
 }
+.logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logo-img {
+  height: 36px;
+  width: auto;
+  display: block;
+}
