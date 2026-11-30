@@ -9,3 +9,10 @@ var MANIFEST={
   {"lv": 5, "t": "Of Studies", "a": "Francis Bacon", "m": 4}
  ]
 };
+var MANIFEST = {
+  lessons: [
+    "peter-rabbit",
+    "frogs-and-the-ox"
+  ],
+  soon: []
+};
