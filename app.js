@@ -43,10 +43,41 @@ function nav(h) {
   document.getElementById("catsR").innerHTML = f(R);
 }
 var WIMG='<svg viewBox="0 0 220 150" aria-hidden="true"><rect class="pg" x="10" y="20" width="95" height="110" rx="6"/><rect class="pg" x="115" y="20" width="95" height="110" rx="6"/><path class="ln2" d="M24 48h66M24 66h66M24 84h50M130 48h66M130 66h66M130 84h50"/><path class="bk" d="M178 20v34l8-7 8 7V20z"/><path class="sp" d="M110 4l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/></svg>';
-function wotd(){var w=wtd(),h='<div class="wh"><p class="wd"><b>Word of the Day:</b> '+new Date().toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})+'</p><div class="ww"><h1 class="wword">'+w.w+'</h1><button class="spk" id="wsay" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><p class="wmeta">'+w.pos+'<span class="bar"></span><i>'+w.pron+'</i><span class="bar"></span>'+w.lv+'</p></div><h2>What it Means</h2><div class="wg"><div><p class="wdef">'+w.en+'</p><p class="wvi">'+w.vi+'</p><p class="wex"><span class="sl">Ex:</span> '+w.ex+'</p><p class="wexvi">'+w.exvi+'</p><p class="note">'+w.note+'</p><a class="seebtn" target="_blank" rel="noopener" href="https://dictionary.cambridge.org/dictionary/english/'+w.w+'">Xem trên Cambridge Dictionary ›</a></div><div class="wimg">'+(w.img?'<img src="'+w.img+'" alt="'+w.w+'">':WIMG)+'</div></div>'+(w.dyk?'<h2>Did You Know?</h2><p class="dyk">'+w.dyk+'</p><p class="note">Nguồn gốc từ theo từ nguyên học, bạn nên đối chiếu thêm với từ điển.</p>':'')+'<h2>More Words</h2><div class="list">';
- WOTD.forEach(function(x){if(x!==w)h+='<div class="item"><div><strong>'+x.w+'</strong> <span>'+x.pos+' · '+x.lv+'</span><br><span>'+x.vi+'</span></div></div>'});
- app.innerHTML=h+'</div>'+donate();document.getElementById("wsay").onclick=function(){if(window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(w.w);u.lang="en-US";u.rate=.8;speechSynthesis.speak(u)}}}
-var BUB='<svg viewBox="0 0 220 150" aria-hidden="true"><path class="pg" d="M20 15h180a12 12 0 0 1 12 12v70a12 12 0 0 1-12 12H90l-34 26v-26H20a12 12 0 0 1-12-12V27a12 12 0 0 1 12-12z"/><path class="ln2" d="M40 48h140M40 68h140M40 88h90"/><path class="sp" d="M190 8l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg>';
+function wotd(idx) {
+  var w = (idx !== undefined && WOTD[idx]) ? WOTD[idx] : wtd();
+  var isToday = (w === wtd());
+  var h = '<div class="wh">' +
+    (isToday
+      ? '<p class="wd"><b>Word of the Day:</b> ' + new Date().toLocaleDateString("en-US", {month: "long", day: "numeric", year: "numeric"}) + '</p>'
+      : '<p class="note" style="margin-top:26px"><a href="#wotd">← Quay lại Word of the Day hôm nay</a></p>') +
+    '<div class="ww"><h1 class="wword">' + w.w + '</h1>' +
+    '<button class="spk" id="wsay" aria-label="Nghe phát âm"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>' +
+    '</div><p class="wmeta">' + w.pos + '<span class="bar"></span><i>' + w.pron + '</i><span class="bar"></span>' + w.lv + '</p></div>' +
+    '<h2>What it Means</h2><div class="wg"><div>' +
+    '<p class="wdef">' + w.en + '</p><p class="wvi">' + w.vi + '</p>' +
+    '<p class="wex"><span class="sl">Ex:</span> ' + w.ex + '</p><p class="wexvi">' + w.exvi + '</p>' +
+    '<p class="note">' + w.note + '</p>' +
+    '<a class="seebtn" target="_blank" rel="noopener" href="https://dictionary.cambridge.org/dictionary/english/' + w.w + '">Xem trên Cambridge Dictionary ›</a>' +
+    '</div><div class="wimg">' + (w.img ? '<img src="' + w.img + '" alt="' + w.w + '">' : WIMG) + '</div></div>' +
+    (w.dyk ? '<h2>Did You Know?</h2><p class="dyk">' + w.dyk + '</p><p class="note">Nguồn gốc từ theo từ nguyên học, bạn nên đối chiếu thêm với từ điển.</p>' : '') +
+    '<h2>More Words</h2><div class="list">';
+
+WOTD.forEach(function(x, i) {
+  if (x !== w) {
+    h += '<a class="item" href="#wotd/' + i + '"><div><strong>' + x.w + '</strong> <span>' + x.pos + ' · ' + x.lv + '</span><br><span>' + x.vi + '</span></div><span>Xem ›</span></a>';
+  }
+});
+  app.innerHTML = h + '</div>' + donate();
+  document.getElementById("wsay").onclick = function() {
+    if (window.speechSynthesis) {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(w.w);
+      u.lang = "en-US";
+      u.rate = 0.8;
+      speechSynthesis.speak(u);
+    }
+  };
+}
 function arts(k, idx) {
   var c = CATS[k];
   var list = ARTS[k];
@@ -95,7 +126,7 @@ function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f
 function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function IDX(){var r=[];BK.forEach(function(b){r.push({t:b.t,s:b.a+" · bài đọc",h:b.ok?"#"+b.id:null,k:b.a})});
  Object.keys(LS).forEach(function(id){var L=LS[id],txt=L.P.map(function(p){return p.map(function(s){return s[0].replace(/\[\[|\]\]/g,"")+" "+s[1]}).join(" ")}).join(" ");r.push({t:L.title,s:"có trong nội dung bài đọc",h:"#"+id,k:txt});Object.keys(L.V).forEach(function(w){r.push({t:w,s:"từ vựng · "+L.V[w]+" · "+L.title,h:"#"+id,k:L.V[w]})})});
- WOTD.forEach(function(w){r.push({t:w.w,s:"Word of the Day · "+w.vi,h:"#wotd",k:w.vi+" "+w.en})});
+WOTD.forEach(function(w, i) { r.push({t: w.w, s: "Word of the Day · " + w.vi, h: "#wotd/" + i, k: w.vi + " " + w.en}); });
 ["idiom","slang"].forEach(function(k){ARTS[k].forEach(function(a,i){r.push({t:a.t,s:CATS[k].n+" · "+a.vi,h:"#"+k+"/"+i,k:a.vi+" "+a.story})})});return r}
 function results(q){var n=norm(q),c=0,h='<h1>Kết quả tìm kiếm</h1><p class="lead">Từ khóa: “'+esc(q)+'”</p><div class="list">';IDX().forEach(function(x){if(norm(x.t+" "+x.k).indexOf(n)>=0){c++;h+=(x.h?'<a class="item" href="'+x.h+'">':'<div class="item lock">')+'<div><strong>'+x.t+'</strong><br><span>'+x.s+'</span></div>'+(x.h?'</a>':'<span>Sắp có</span></div>')}});if(!c)h+='<p class="note">Chưa thấy kết quả. Thử từ khóa ngắn hơn hoặc viết bằng tiếng Anh.</p>';app.innerHTML=h+'</div>'+donate();nav("search");scrollTo(0,0)}
 var app=document.getElementById("app"),T0=0,state={};
@@ -188,6 +219,9 @@ function route() {
     scrollTo(0, 0);
   } else if (h === "wotd") {
     wotd();
+    scrollTo(0, 0);
+  } else if (/^wotd\/\d+$/.test(h)) {
+    wotd(+h.split("/")[1]);
     scrollTo(0, 0);
   } else if (ARTS[h]) {
     arts(h);
