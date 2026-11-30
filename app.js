@@ -13,8 +13,6 @@ var PLANTS = [
 ];
 window.onerror=function(m,u,l){document.getElementById("app").innerHTML="<pre style='color:red;white-space:pre-wrap;padding:12px'>"+m+"\n"+u+":"+l+"</pre>"};
 var VER="3",CATS=window.CATS||{idiom:1,slang:1},LS={},BK=[],PR=null;function addLesson(o){LS[o.id]=o}
-var VER = "1";
-var LS={},BK=[],PR=null;function addLesson(o){LS[o.id]=o}
 function wtd(){var d=new Date();return WOTD[Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%WOTD.length]}
 function wcard() {
   var w = wtd();
