@@ -195,7 +195,7 @@ addLesson({
     ],
     [
       "Quan điểm ẩm thực",
-      "Theo tác giả cuốn Dinners and Dishes, món nui macaroni tuyệt đối không nên ăn kèm với thứ gì?",
+      "Theo tác giả, món nui macaroni tuyệt đối không nên ăn kèm với thứ gì?",
       [
         "Phô mai và cà chua",
         "Đường và sữa",
