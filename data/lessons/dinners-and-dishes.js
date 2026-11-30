@@ -224,7 +224,6 @@ addLesson({
     [
       "Về hình ảnh minh họa",
       "Bức tranh minh họa của Henri Matisse (vẽ khoảng năm 1896–1897) thuộc phạm vi công cộng (Public Domain) và được chọn vì sự đồng điệu với không khí bàn tiệc và đề tài ẩm thực của bài viết."
-    ]
     ],
     [
       "Nhà hàng Delmonico’s tại New York",
