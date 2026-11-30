@@ -1,10 +1,11 @@
 // Danh sách bài đọc. Thêm bài mới: tải file bài vào thư mục data/lessons/ rồi thêm tên file (không có .js) vào "lessons".
 var MANIFEST = {
-  lessons: [
+    lessons: [
     "peter-rabbit",
     "fox-and-grapes",
     "frogs-and-the-ox",
-    "monday-or-tuesday"
+    "monday-or-tuesday",
+    "dinners-and-dishes"
   ],
   // Các bài "Sắp có" hiện mờ trên trang, xóa dòng khi bài đã có thật
   soon: [
