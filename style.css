@@ -289,3 +289,26 @@ article .cl,
   width: auto;
   display: block;
 }
+/* CSS cho thẻ <a> bao ngoài logo */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* CSS cho ảnh logo */
+.logo-img {
+  height: 56px; /* Tăng kích thước từ 36px lên 56px cho to nổi bật như ý bạn */
+  width: auto;
+  display: block;
+  transition: filter 0.3s ease; /* Hiệu ứng mượt khi đổi màu */
+}
+
+/* --- Điều chỉnh cho Dark mode --- */
+/* Giả sử body trang của bạn có class là 'dark' khi bật chế độ nền tối.
+   Nếu bạn dùng class/thuộc tính khác (ví dụ data-theme="dark"),
+   hãy đổi '.dark' bên dưới thành bộ chọn chính xác của bạn. */
+body.dark .logo-img {
+  /* Đảo màu ảnh từ xanh đậm thành trắng để nổi trên nền tối */
+  filter: brightness(0) invert(1);
+}
