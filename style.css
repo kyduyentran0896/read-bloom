@@ -284,24 +284,20 @@ article .cl,
   text-decoration: none;
 }
 
-.logo-img {
-  height: 36px;
-  width: auto;
-  display: block;
-}
-/* CSS cho thẻ <a> bao ngoài logo */
 .logo {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
+  flex-shrink: 0;
 }
 
-/* CSS cho ảnh logo */
 .logo-img {
-  height: 56px; /* Tăng kích thước từ 36px lên 56px cho to nổi bật như ý bạn */
-  width: auto;
+  height: 56px !important;
+  max-height: none !important;
+  width: auto !important;
+  max-width: none !important;
   display: block;
-  transition: filter 0.3s ease; /* Hiệu ứng mượt khi đổi màu */
+  transition: filter 0.3s ease;
 }
 
 /* --- Điều chỉnh cho Dark mode --- */
