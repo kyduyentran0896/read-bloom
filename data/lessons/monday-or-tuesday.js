@@ -3,8 +3,9 @@ addLesson({
   "lv": 5,
   "title": "Monday or Tuesday",
   "author": "Virginia Woolf",
-  "by": "Virginia Woolf, 1921 · Truyện ngắn hiện đại chủ nghĩa",
+  "by": "Virginia Woolf, 1921",
   "m": 4,
+  "img": "assets/monday-or-tuesday.jpg",
   "P": [
     [
       [
