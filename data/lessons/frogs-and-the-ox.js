@@ -4,7 +4,7 @@ addLesson({
   title: "The Frogs & the Ox",
   author: "Aesop (Public Domain)",
   m: 2,
-  img: "assets/frogs-and-the-ox.png",
+  img: "assets/the-frogs-and-the-ox.jpg",
   P: [
     [
       ["An [[Ox]] came down to a [[reedy]] [[pool]] to drink.", "Một con bò đực đi xuống một cái ao đầy lau sậy để uống nước.", "Danh từ đếm được số ít dùng mạo từ 'An' trước nguyên âm /ɒ/; 'came down' là quá khứ đơn của 'come down'."],
