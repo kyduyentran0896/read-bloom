@@ -11,6 +11,7 @@ var PLANTS = [
   // Level 5: Bông cúc nở rộ 7 cánh
   '<svg class="plant" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1f2421" stroke-width="2" fill="#fffdf9"><ellipse cx="32" cy="14" rx="5.5" ry="10"/><ellipse cx="44" cy="19" rx="5.5" ry="10" transform="rotate(51 44 19)"/><ellipse cx="47" cy="33" rx="5.5" ry="10" transform="rotate(103 47 33)"/><ellipse cx="39" cy="45" rx="5.5" ry="10" transform="rotate(154 39 45)"/><ellipse cx="25" cy="45" rx="5.5" ry="10" transform="rotate(206 25 45)"/><ellipse cx="17" cy="33" rx="5.5" ry="10" transform="rotate(257 17 33)"/><ellipse cx="20" cy="19" rx="5.5" ry="10" transform="rotate(309 20 19)"/></g><circle cx="32" cy="30" r="9.5" fill="#f2c94c" stroke="#1f2421" stroke-width="2"/><circle cx="29" cy="28.5" r="1.3" fill="#1f2421"/><circle cx="35" cy="28.5" r="1.3" fill="#1f2421"/><path d="M28.5 32.5c1.8 2 5.2 2 7 0" fill="none" stroke="#1f2421" stroke-width="1.7" stroke-linecap="round"/></svg>'
 ];
+var VER = "1";
 var LS={},BK=[],PR=null;function addLesson(o){LS[o.id]=o}
 function wtd(){var d=new Date();return WOTD[Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%WOTD.length]}
 function wcard() {
@@ -206,6 +207,6 @@ function route() {
 document.getElementById("sform").onsubmit=function(e){e.preventDefault();var q=document.getElementById("q").value.trim();if(q)results(q)};function boot(){var names=MANIFEST.lessons||[],left=names.length;
  function done(){BK=names.filter(function(x){return LS[x]}).map(function(x){var L=LS[x];return {id:L.id,lv:L.lv,t:L.title,a:L.author,m:L.m,ok:1}}).concat((MANIFEST.soon||[]).map(function(x,i){return {id:"soon-"+i,lv:x.lv,t:x.t,a:x.a,m:x.m}}));route()}
  if(window.BUNDLED||!left){done();return}
- names.forEach(function(x){var s=document.createElement("script");s.src="data/lessons/"+x+".js";s.onload=s.onerror=function(){if(--left===0)done()};document.head.appendChild(s)})}
+ names.forEach(function(x){var s=document.createElement("script");s.src="data/lessons/"+x+".js?v="+VER;s.onload=s.onerror=function(){if(--left===0)done()};document.head.appendChild(s)})}
 addEventListener("hashchange",route);if(!window.BUNDLED)boot();
 document.getElementById("theme").onclick=function(){var r=document.documentElement,d=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);r.setAttribute("data-theme",d?"light":"dark")};
