@@ -255,12 +255,9 @@ article .para,
   font-style: normal;
   font-size: clamp(17px, 1.35vw, 19px);
   line-height: 1.85;
-  text-align: justify;
-  text-justify: inter-word;
-  hyphens: auto;
+  text-align: left; 
   margin: 0 0 16px;
 }
-
 /* Nút từ vựng trong bài đọc: giữ nét thường để hòa mượt vào câu, không bị dày chữ */
 article .v,
 #txt .v {
