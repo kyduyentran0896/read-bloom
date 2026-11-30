@@ -2,7 +2,7 @@ addLesson({
   id: "frogs-and-the-ox",
   lv: 1,
   title: "The Frogs & the Ox",
-  author: "Aesop (Public Domain)",
+  by: "Aesop · Bản dịch từ Library of Congress",
   m: 2,
   img: "assets/the-frogs-and-the-ox.jpg",
   P: [
