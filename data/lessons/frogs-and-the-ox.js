@@ -2,10 +2,6 @@ addLesson({
   id: "frogs-and-the-ox",
   lv: 1,
   title: "The Frogs & the Ox",
- addLesson({
-  id: "frogs-and-the-ox",
-  lv: 1,
-  title: "The Frogs & the Ox",
   by: "Aesop · Bản dịch từ Library of Congress",
   sub: "Ngụ ngôn về ếch và bò đực · Bản dịch từ Library of Congress",
   m: 2,
