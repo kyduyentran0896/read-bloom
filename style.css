@@ -271,7 +271,6 @@ article .v,
   border-radius: 4px;
   cursor: pointer;
 }
-
 /* Ô điền từ ở chế độ thử thách giữ nét thường */
 article .cl,
 #txt .cl {
@@ -282,29 +281,4 @@ article .cl,
   display: inline-flex;
   align-items: center;
   text-decoration: none;
-}
-
-.logo {
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-  flex-shrink: 0;
-}
-
-.logo-img {
-  height: 56px !important;
-  max-height: none !important;
-  width: auto !important;
-  max-width: none !important;
-  display: block;
-  transition: filter 0.3s ease;
-}
-
-/* --- Điều chỉnh cho Dark mode --- */
-/* Giả sử body trang của bạn có class là 'dark' khi bật chế độ nền tối.
-   Nếu bạn dùng class/thuộc tính khác (ví dụ data-theme="dark"),
-   hãy đổi '.dark' bên dưới thành bộ chọn chính xác của bạn. */
-body.dark .logo-img {
-  /* Đảo màu ảnh từ xanh đậm thành trắng để nổi trên nền tối */
-  filter: brightness(0) invert(1);
 }
