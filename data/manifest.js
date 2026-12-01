@@ -10,7 +10,7 @@ var MANIFEST = {
     "love-and-the-little-dog",
     "the-heavenly-christmas-tree",
     "alice-down-the-rabbit-hole",
-    "king-alfred-and-the-cakes",
+    "king-alfred-and-the-cakes"
   ],
   "soon": []
 };
