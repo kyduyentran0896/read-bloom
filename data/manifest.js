@@ -10,7 +10,12 @@ var MANIFEST = {
     "love-and-the-little-dog",
     "the-heavenly-christmas-tree",
     "alice-down-the-rabbit-hole",
-    "king-alfred-and-the-cakes"
+    "king-alfred-and-the-cakes",
+    "the-elves",
+    "the-metamorphosis-excerpt",
+    "the-gingerbread-man",
+    "the-peasant-marey",
+    "the-last-leaf"
   ],
   "soon": []
 };
