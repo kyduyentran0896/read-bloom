@@ -12,7 +12,12 @@ var PLANTS = [
   '<svg class="plant" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1f2421" stroke-width="2" fill="#fffdf9"><ellipse cx="32" cy="14" rx="5.5" ry="10"/><ellipse cx="44" cy="19" rx="5.5" ry="10" transform="rotate(51 44 19)"/><ellipse cx="47" cy="33" rx="5.5" ry="10" transform="rotate(103 47 33)"/><ellipse cx="39" cy="45" rx="5.5" ry="10" transform="rotate(154 39 45)"/><ellipse cx="25" cy="45" rx="5.5" ry="10" transform="rotate(206 25 45)"/><ellipse cx="17" cy="33" rx="5.5" ry="10" transform="rotate(257 17 33)"/><ellipse cx="20" cy="19" rx="5.5" ry="10" transform="rotate(309 20 19)"/></g><circle cx="32" cy="30" r="9.5" fill="#f2c94c" stroke="#1f2421" stroke-width="2"/><circle cx="29" cy="28.5" r="1.3" fill="#1f2421"/><circle cx="35" cy="28.5" r="1.3" fill="#1f2421"/><path d="M28.5 32.5c1.8 2 5.2 2 7 0" fill="none" stroke="#1f2421" stroke-width="1.7" stroke-linecap="round"/></svg>'
 ];
 window.onerror=function(m,u,l){document.getElementById("app").innerHTML="<pre style='color:red;white-space:pre-wrap;padding:12px'>"+m+"\n"+u+":"+l+"</pre>"};
-var VER="13",CATS=window.CATS||{idiom:{n:"Idiom",d:"Những thành ngữ tiếng Anh phổ biến và cách dùng tự nhiên trong đời sống."},slang:{n:"Slang",d:"Tiếng lóng tiếng Anh hiện đại kèm ngữ cảnh sử dụng thực tế."}},LV=window.LV||[["Sprout","A1–A2"],["Bud","A2–B1"],["Bloom","B1–B2"],["Flourish","B2–C1"],["Harbor","C1–C2"]],SETTINGS=window.SETTINGS||{donateText:"",qr:"",qrNote:"",footNote:""},LS={},BK=[],PR=null;function addLesson(o){LS[o.id]=o}
+var VER="14",CATS=window.CATS||{idiom:{n:"Idiom",d:"Những thành ngữ tiếng Anh phổ biến và cách dùng tự nhiên trong đời sống."},slang:{n:"Slang",d:"Tiếng lóng tiếng Anh hiện đại kèm ngữ cảnh sử dụng thực tế."}},LV=window.LV||[["Sprout","A1–A2"],["Bud","A2–B1"],["Bloom","B1–B2"],["Flourish","B2–C1"],["Harbor","C1–C2"]],SETTINGS=window.SETTINGS||{donateText:"",qr:"",qrNote:"",footNote:""},LS={},BK=[],PR=null;function addLesson(o){LS[o.id]=o}
+function assetImg(folder, src) {
+  if (!src) return "";
+  if (/^(assets\/|https?:\/\/|\/)/.test(src)) return src;
+  return "assets/" + folder + "/" + src;
+}
 CATS.idiom=CATS.idiom||{};if(!CATS.idiom.n)CATS.idiom.n="Idiom";if(!CATS.idiom.d)CATS.idiom.d="Những thành ngữ tiếng Anh phổ biến và cách dùng tự nhiên trong đời sống.";
 CATS.slang=CATS.slang||{};if(!CATS.slang.n)CATS.slang.n="Slang";if(!CATS.slang.d)CATS.slang.d="Tiếng lóng tiếng Anh hiện đại kèm ngữ cảnh sử dụng thực tế.";
 function wtd(){var d=new Date();return WOTD[Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%WOTD.length]}
@@ -58,7 +63,7 @@ function wotd(idx) {
     '<p class="wex"><span class="sl">Ex:</span> ' + w.ex + '</p><p class="wexvi">' + w.exvi + '</p>' +
     '<p class="note">' + w.note + '</p>' +
     '<a class="seebtn" target="_blank" rel="noopener" href="https://dictionary.cambridge.org/dictionary/english/' + w.w + '">Xem trên Cambridge Dictionary ›</a>' +
-    '</div><div class="wimg">' + (w.img ? '<img src="' + w.img + '" alt="' + w.w + '">' : WIMG) + '</div></div>' +
+    '</div><div class="wimg">' + (assetImg("wotd", w.img) ? '<img src="' + assetImg("wotd", w.img) + '" alt="' + esc(w.w) + '">' : WIMG) + '</div></div>' +
     (w.dyk ? '<h2>Did You Know?</h2><p class="dyk">' + w.dyk + '</p><p class="note">Nguồn gốc từ theo từ nguyên học, bạn nên đối chiếu thêm với từ điển.</p>' : '') +
     '<h2>More Words</h2><div class="list">';
 
@@ -93,12 +98,12 @@ function arts(k, idx) {
       '<p>' + a.story + '</p>' +
       '<p class="para" style="font-size:18px"><span class="sl">Ex:</span> ' + a.ex + '</p>' +
       '<p class="note"><b>Ngữ cảnh:</b> ' + a.note + '</p>' +
-      '</div><div class="wimg">' + (a.img ? '<img src="' + a.img + '" alt="' + a.t + '">' : BUB) + '</div></div></article>' +
+      '</div><div class="wimg">' + (assetImg(k, a.img) ? '<img src="' + assetImg(k, a.img) + '" alt="' + esc(a.t) + '">' : BUB) + '</div></div></article>' +
       '<h2>More ' + c.n + 's</h2><div class="list">';
     list.forEach(function(x, i) {
       if (i !== idx) {
         h += '<a class="item" href="#' + k + '/' + i + '"><div class="ilf">' +
-          (x.img ? '<img class="thumb" src="' + x.img + '" alt="' + x.t + '">' : '<div class="thumb">' + BUB + '</div>') +
+          (assetImg(k, x.img) ? '<img class="thumb" src="' + assetImg(k, x.img) + '" alt="' + esc(x.t) + '">' : '<div class="thumb">' + BUB + '</div>') +
           '<div><strong>' + x.t + '</strong><br><span>' + x.vi + '</span></div></div><span>Đọc ›</span></a>';
       }
     });
@@ -117,7 +122,7 @@ function arts(k, idx) {
   var h = '<h1>' + c.n + '</h1><p class="lead">' + c.d + '</p><div class="list">';
   list.forEach(function(a, i) {
     h += '<a class="item" href="#' + k + '/' + i + '"><div class="ilf">' +
-      (a.img ? '<img class="thumb" src="' + a.img + '" alt="' + a.t + '">' : '<div class="thumb">' + BUB + '</div>') +
+      (assetImg(k, a.img) ? '<img class="thumb" src="' + assetImg(k, a.img) + '" alt="' + esc(a.t) + '">' : '<div class="thumb">' + BUB + '</div>') +
       '<div><strong>' + a.t + '</strong><br><span>' + a.vi + '</span></div></div><span>Đọc ›</span></a>';
   });
   app.innerHTML = h + '</div>' + donate();
@@ -212,7 +217,7 @@ function read() {
     '<div class="tip"><b>Mẹo đọc ở bậc ' + lv[0] + ':</b> ' + tipText + '</div>' +
     '<div class="tools"><button id="tts" class="pri">Nghe đọc</button><button id="chb" class="pri">Chế độ thử thách</button></div>' +
     '<p class="note" id="hint">Bấm vào một câu để thử đoán nghĩa trước, rồi mới xem bản dịch. Bấm từ tô vàng để xem nghĩa.</p>' +
-    '<article id="art">' + (PR.img ? '<img class="pimg" src="' + PR.img + '" alt="' + PR.title + '">' : '') + '<div id="txt">' + body(0) + '</div></article>' +
+    '<article id="art">' + (assetImg("lv" + PR.lv, PR.img) ? '<img class="pimg" src="' + assetImg("lv" + PR.lv, PR.img) + '" alt="' + esc(PR.title) + '">' : '') + '<div id="txt">' + body(0) + '</div></article>' +
     '<div class="panel" id="pn" role="status"></div>' +
     '<div id="chk" style="display:none;margin-top:10px"><button id="ckb">Kiểm tra đáp án</button> <span id="ckr" class="note"></span></div>' +
     '<button id="fin" class="btn pri" style="margin-top:18px">Mình đọc xong rồi</button><div id="rw"></div>' +
@@ -251,7 +256,11 @@ function wire(keys){
 function finish(){var mins=Math.max((Date.now()-T0)/60000,.1),wc=words().split(" ").length,wpm=Math.round(wc/mins);
  var hist=J("wpm",[]),prev=hist.length?hist[hist.length-1].wpm:null;hist.push({id:PR.id,wpm:wpm,d:today()});ls("wpm",JSON.stringify(hist.slice(-30)));
  var d=days();if(d.indexOf(today())<0){d.push(today());ls("days",JSON.stringify(d.slice(-400)))}ls("done:"+PR.id,"1");
- var nx=BK.filter(function(b){return b.ok&&!isDone(b.id)&&b.id!==PR.id})[0],stk=streak(),msg=["Giỏi quá, thỏ con vỗ tay!","Một trang nữa đã xong!","Đọc đều mỗi ngày là bí quyết đó!"][stk%3];
+ var avail=BK.filter(function(b){return b.ok&&b.id!==PR.id});
+ var sameLv=avail.filter(function(b){return b.lv===PR.lv&&!isDone(b.id)});
+ var anyUnread=avail.filter(function(b){return !isDone(b.id)});
+ var pool=sameLv.length?sameLv:(anyUnread.length?anyUnread:avail);
+ var nx=pool.length?pool[Math.floor(Math.random()*pool.length)]:null,stk=streak(),msg=["Giỏi quá, thỏ con vỗ tay!","Một trang nữa đã xong!","Đọc đều mỗi ngày là bí quyết đó!"][stk%3];
  var cmp=prev?(wpm>=prev?" Nhanh hơn lần trước ("+prev+" từ/phút).":" Lần trước là "+prev+" từ/phút, cứ từ từ nhé."):" Đây là mốc đầu tiên của bạn.";
  document.getElementById("rw").innerHTML='<div class="reward"><div class="big">🐰🎉</div><h2 style="margin:8px 0">'+msg+'</h2><p>Chuỗi hiện tại: '+stk+' ngày. Tốc độ đọc: <b>'+wpm+' từ/phút</b>.'+cmp+'</p><p class="note">Mục tiêu nhỏ cho lần sau: thêm 5 từ/phút.</p><p>'+(nx?'Gợi ý bài tiếp theo: <a href="#'+nx.id+'">'+nx.t+'</a>':'Bài tiếp theo cùng cấp sắp có. Quay lại <a href="#home">trang chủ</a> xem bài mới nhé.')+'</p></div>';
  document.getElementById("rw").scrollIntoView({behavior:"smooth"})}

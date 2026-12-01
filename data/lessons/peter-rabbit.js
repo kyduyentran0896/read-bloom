@@ -1,6 +1,6 @@
 addLesson({
  "id":"peter-rabbit",
- "lv":1,
+ "lv": 2,
  "title":"The Tale of Peter Rabbit",
  "author":"Beatrix Potter",
  "by":"Beatrix Potter, 1902 · nội dung đầy đủ",

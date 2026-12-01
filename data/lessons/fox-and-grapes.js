@@ -1,35 +1,90 @@
 addLesson({
- "id":"fox-and-grapes",
- "lv":1,
- "moral": true,
- "title":"The Fox and the Grapes",
- "author": "Aesop · Bản dịch từ Library of Congress",
- "by":"Aesop · Bản dịch từ Library of Congress",
- "m":2,
- "P":[
-  [["A hungry Fox saw some fine bunches of [[Grapes]] hanging from a [[vine]] that was trained along a high [[trellis]], and did his best to reach them by jumping as high as he could into the air.", "Một con cáo đói nhìn thấy mấy chùm nho đẹp treo trên giàn nho cao, và cố hết sức nhảy thật cao lên không trung để với tới chúng.", "“did his best to + V” = cố hết sức làm gì. “hanging from a vine” là cụm V-ing bổ nghĩa cho “bunches”. “that was trained along…” là mệnh đề quan hệ bị động: được uốn dọc theo giàn."], ["But it was all [[in vain]], for they were just out of [[reach]]:", "Nhưng tất cả đều vô ích, vì chúng ở ngay ngoài tầm với:", "“in vain” = vô ích. “out of reach” = ngoài tầm với. “for” ở đây nghĩa là “bởi vì” (cách viết cổ, trang trọng)."], ["so he gave up trying, and walked away with an air of [[dignity]] and [[unconcern]], remarking,", "nên nó bỏ cuộc, và bước đi với vẻ đĩnh đạc, thản nhiên, vừa đi vừa nói:", "“gave up + V-ing” = từ bỏ việc gì. “an air of…” = vẻ, dáng vẻ. “remarking” là cụm V-ing chỉ hành động xảy ra cùng lúc."], ["“I thought those Grapes were [[ripe]], but I see now they are quite [[sour]].”", "“Mình tưởng mấy chùm nho đó chín rồi, nhưng giờ mình thấy chúng chua quá.”", "“I thought… were” dùng quá khứ để nói điều mình tưởng lúc trước. “I see now… are” dùng hiện tại vì nhận ra ngay lúc này. “quite” ở đây gần nghĩa “hoàn toàn”."]]
- ],
- "V":{
-  "grapes":"nho",
-  "vine":"cây nho, dây nho",
-  "trellis":"giàn (cho cây leo)",
-  "in vain":"vô ích, uổng công",
-  "reach":"tầm với; với tới",
-  "dignity":"vẻ đĩnh đạc, phẩm giá",
-  "unconcern":"vẻ thản nhiên, không bận tâm",
-  "ripe":"chín",
-  "sour":"chua"
- },
- "EX":[
-  ["Đúng hay sai?", "The fox was hungry.", ["True", "False"], 0],
-  ["Đúng hay sai?", "The fox reached the grapes.", ["True", "False"], 1],
-  ["Đúng hay sai?", "At the end, the fox said the grapes were sweet.", ["True", "False"], 1],
-  ["Chọn từ đúng", "The fox jumped as high as he could, but it was all ___.", ["in vain", "ripe", "sour"], 0],
-  ["Chọn từ đúng", "He said the grapes were ___.", ["sour", "ripe", "hungry"], 0]
- ],
- "CU":[
-  ["“Sour grapes” nghĩa là gì?", "Từ truyện này sinh ra thành ngữ “sour grapes”: chê bai thứ mình không có được để đỡ tiếc. Ví dụ: người trượt phỏng vấn nói “dù sao công việc đó cũng chán”."],
-  ["Truyện ngụ ngôn (fable) là gì?", "Là truyện ngắn thường dùng con vật để nói về tính cách con người, và đọng lại một bài học. Aesop được cho là một người kể chuyện ở Hy Lạp cổ đại, các truyện của ông được truyền qua nhiều thế kỷ."],
-  ["Vì sao “Fox” và “Grapes” viết hoa?", "Bản dịch tiếng Anh cũ hay viết hoa danh từ chính. Tiếng Anh hiện đại viết thường (fox, grapes). Đừng bắt chước cách viết hoa này khi viết bài."]
- ]
+  "id": "fox-and-grapes",
+  "lv": 2,
+  "title": "The Fox & the Grapes",
+  "author": "Aesop",
+  "by": "Aesop · Bản dịch tiếng Anh của George Fyler Townsend",
+  "m": 5,
+  "img": "assets/the-fox-and-the-grapes.jpg",
+  "P": [
+    [
+      ["A Fox one day [[spied]] a beautiful bunch of ripe grapes hanging from a vine trained along the branches of a tree.", "Một ngày nọ, con Cáo nhìn thấy một chùm nho chín mọng đẹp mắt treo lủng lẳng trên dây leo uốn dọc theo các cành của một cái cây.", "Động từ 'spy' ở đây mang nghĩa 'tình cờ phát hiện, nhìn thấy từ xa'; 'trained along...' = được uốn leo dọc theo."],
+      ["The grapes seemed ready to burst with juice, and the Fox's mouth watered as he gazed [[longingly]] at them.", "Những quả nho dường như căng mọng sắp vỡ òa nước ngọt, và miệng Cáo chảy nước miếng khi ngắm nhìn chúng đầy khao khát.", "Thành ngữ 'one's mouth waters' = chảy nước miếng thèm thuồng; 'gaze longingly at...' = nhìn đăm đăm đầy thèm muốn."]
+    ],
+    [
+      ["The bunch hung from a high branch, and the Fox had to jump for it.", "Chùm nho treo trên một nhánh cây cao, nên Cáo phải bật nhảy để với tới.", "'jump for something' = nhảy lên để với, chụp lấy vật gì."],
+      ["The first time he jumped he missed it by a long way.", "Lần đầu tiên nhảy lên, Cáo trượt mất một khoảng khá xa.", "'miss something by a long way' = hụt mất một khoảng xa, không chạm tới."],
+      ["So he walked off a short distance and took a running leap at it, only to fall short once more.", "Thế là Cáo lùi ra xa một đoạn ngắn rồi lấy đà bật nhảy lao tới, nhưng rốt cuộc vẫn rơi xuống không chạm tới thêm lần nữa.", "Cấu trúc 'only to + V' diễn tả kết quả trái ngược, hụt hẫng; 'fall short' = không đạt tới, hụt mất."],
+      ["Again and again he tried, but in vain.", "Cáo cố gắng hết lần này đến lần khác, nhưng đều vô ích.", "'Again and again' = lặp đi lặp lại nhiều lần; 'in vain' = vô ích, uổng công."]
+    ],
+    [
+      ["Now he sat down and looked at the grapes in disgust.", "Lúc này Cáo ngồi xuống và nhìn chùm nho đầy vẻ chán ghét.", "'in disgust' = với vẻ ghê tởm, chán ngán."],
+      ["“What a fool I am,” he said. “Here I am wearing myself out to get a bunch of sour grapes that are not worth gaping for.”", "“Đúng là đồ ngốc,” Cáo nói. “Mình đang tự làm kiệt sức chỉ để lấy một chùm nho chua chẳng đáng để há miệng thèm thuồng.”", "'wear oneself out' = tự làm mình kiệt sức; 'gape' = há hốc miệng nhìn vì ngạc nhiên hoặc thèm muốn."],
+      ["And off he walked very, very [[scornfully]].", "Rồi Cáo bước đi với thái độ vô cùng khinh khỉnh, miệt thị.", "Trạng từ 'scornfully' = đầy vẻ khinh bỉ, coi thường."],
+      ["There are many who pretend to [[despise]] and [[belittle]] that which is beyond their reach.", "Trên đời có rất nhiều kẻ giả vờ khinh rẻ và hạ thấp những thứ vượt quá tầm với của mình.", "Câu kết nêu bài học ngụ ngôn ('moral'): 'beyond one's reach' = ngoài tầm với của ai."]
+    ]
+  ],
+  "V": {
+    "spied": "nhìn thấy, phát hiện ra từ xa",
+    "longingly": "đầy thèm muốn, khao khát",
+    "scornfully": "một cách khinh bỉ, miệt thị",
+    "despise": "khinh rẻ, coi thường",
+    "belittle": "hạ thấp, làm giảm giá trị"
+  },
+  "EX": [
+    [
+      "Đọc hiểu",
+      "Vì sao con Cáo không lấy được chùm nho?",
+      [
+        "Vì chùm nho chưa chín",
+        "Vì chùm nho treo quá cao nên Cáo nhảy nhiều lần vẫn không tới",
+        "Vì có người xua đuổi Cáo"
+      ],
+      1,
+      "Chùm nho treo trên nhánh cao và dù Cáo lấy đà nhảy nhiều lần vẫn không chạm tới được."
+    ],
+    [
+      "Chi tiết truyện",
+      "Sau khi cố gắng không thành, Cáo nói gì về chùm nho?",
+      [
+        "Cáo khen chùm nho rất ngọt và sẽ quay lại vào ngày mai",
+        "Cáo chê nho chua và không đáng để mất công thèm muốn",
+        "Cáo nhờ loài vật khác hái giúp"
+      ],
+      1,
+      "Cáo tự bào chữa rằng đó chỉ là chùm nho chua không đáng để phí sức thèm thuồng."
+    ],
+    [
+      "Từ vựng",
+      "Cụm 'in vain' trong câu 'Again and again he tried, but in vain' có nghĩa là gì?",
+      [
+        "thành công mỹ mãn",
+        "vô ích, không đạt kết quả",
+        "nhanh chóng"
+      ],
+      1,
+      "'In vain' nghĩa là uổng công, không mang lại kết quả như mong muốn."
+    ],
+    [
+      "Bài học ngụ ngôn",
+      "Câu kết của truyện phê phán thói quen nào ở con người?",
+      [
+        "Giả vờ chê bai, hạ thấp những điều mình không đạt tới được",
+        "Làm việc chăm chỉ mỗi ngày",
+        "Chia sẻ đồ ăn với người khác"
+      ],
+      0,
+      "Thành ngữ 'sour grapes' (nho xanh) chỉ tâm lý chê bai thứ mình không với tới được để tự an ủi."
+    ]
+  ],
+  "CU": [
+    [
+      "Thành ngữ 'Sour grapes' (Nho xanh) trong tiếng Anh",
+      "Từ truyện ngụ ngôn này của Aesop, cụm từ 'sour grapes' trở thành thành ngữ phổ biến trong tiếng Anh để chỉ thái độ tự trấn an bằng cách chê bai một thứ gì đó chỉ vì bản thân không có được hoặc không làm được."
+    ],
+    [
+      "Bản dịch của George Fyler Townsend",
+      "George Fyler Townsend (1814–1900) là dịch giả người Anh nổi tiếng với tuyển tập 'Aesop's Fables' xuất bản năm 1867, được yêu thích nhờ văn phong súc tích, rõ ràng và giữ trọn tinh thần châm biếm nhẹ nhàng của ngụ ngôn cổ điển."
+    ]
+  ]
 });
