@@ -7,6 +7,7 @@ var MANIFEST = {
     "monday-or-tuesday",
     "dinners-and-dishes",
     "pierrot"
+    "love and the little dog"
   ],
   "soon": []
 };
