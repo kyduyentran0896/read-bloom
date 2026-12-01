@@ -6,6 +6,7 @@ addLesson({
   by: "Aesop · Bản dịch từ Library of Congress",
   a: "Aesop · Bản dịch từ Library of Congress",
   lv: 1,
+  moral: true,
   ok: true,
   m: 2,
   img: "assets/the-frogs-and-the-ox.jpg",
