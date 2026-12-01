@@ -7,10 +7,10 @@ var MANIFEST = {
     "monday-or-tuesday",
     "dinners-and-dishes",
     "pierrot",
-    "love and the little dog",
-    "the heavenly christmas tree",
-    "alice down the rabbit hole",
-    "king alfred and the cakes",
+    "love-and-the-little-dog",
+    "the-heavenly-christmas-tree",
+    "alice-down-the-rabbit-hole",
+    "king-alfred-and-the-cakes",
   ],
   "soon": []
 };
