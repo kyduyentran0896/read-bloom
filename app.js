@@ -251,7 +251,11 @@ function wire(keys){
 function finish(){var mins=Math.max((Date.now()-T0)/60000,.1),wc=words().split(" ").length,wpm=Math.round(wc/mins);
  var hist=J("wpm",[]),prev=hist.length?hist[hist.length-1].wpm:null;hist.push({id:PR.id,wpm:wpm,d:today()});ls("wpm",JSON.stringify(hist.slice(-30)));
  var d=days();if(d.indexOf(today())<0){d.push(today());ls("days",JSON.stringify(d.slice(-400)))}ls("done:"+PR.id,"1");
- var nx=BK.filter(function(b){return b.ok&&!isDone(b.id)&&b.id!==PR.id})[0],stk=streak(),msg=["Giỏi quá, thỏ con vỗ tay!","Một trang nữa đã xong!","Đọc đều mỗi ngày là bí quyết đó!"][stk%3];
+ var avail=BK.filter(function(b){return b.ok&&b.id!==PR.id});
+ var sameLv=avail.filter(function(b){return b.lv===PR.lv&&!isDone(b.id)});
+ var anyUnread=avail.filter(function(b){return !isDone(b.id)});
+ var pool=sameLv.length?sameLv:(anyUnread.length?anyUnread:avail);
+ var nx=pool.length?pool[Math.floor(Math.random()*pool.length)]:null,stk=streak(),msg=["Giỏi quá, thỏ con vỗ tay!","Một trang nữa đã xong!","Đọc đều mỗi ngày là bí quyết đó!"][stk%3];
  var cmp=prev?(wpm>=prev?" Nhanh hơn lần trước ("+prev+" từ/phút).":" Lần trước là "+prev+" từ/phút, cứ từ từ nhé."):" Đây là mốc đầu tiên của bạn.";
  document.getElementById("rw").innerHTML='<div class="reward"><div class="big">🐰🎉</div><h2 style="margin:8px 0">'+msg+'</h2><p>Chuỗi hiện tại: '+stk+' ngày. Tốc độ đọc: <b>'+wpm+' từ/phút</b>.'+cmp+'</p><p class="note">Mục tiêu nhỏ cho lần sau: thêm 5 từ/phút.</p><p>'+(nx?'Gợi ý bài tiếp theo: <a href="#'+nx.id+'">'+nx.t+'</a>':'Bài tiếp theo cùng cấp sắp có. Quay lại <a href="#home">trang chủ</a> xem bài mới nhé.')+'</p></div>';
  document.getElementById("rw").scrollIntoView({behavior:"smooth"})}
