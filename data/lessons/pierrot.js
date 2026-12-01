@@ -1,6 +1,6 @@
 addLesson({
   "id": "pierrot",
-  "lv": 3,
+  "lv": 4,
   "title": "Pierrot",
   "author": "Guy de Maupassant",
   "by": "Guy de Maupassant (bản dịch tiếng Anh miền công cộng)",
