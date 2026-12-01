@@ -3,8 +3,8 @@ addLesson({
  "lv":1,
  "moral": true,
  "title":"The Fox and the Grapes",
- "author":"Aesop",
- "by":"Aesop · truyện ngụ ngôn",
+ "author": "Aesop · Bản dịch từ Library of Congress",
+ "by":"Aesop · Bản dịch từ Library of Congress",
  "m":2,
  "P":[
   [["A hungry Fox saw some fine bunches of [[Grapes]] hanging from a [[vine]] that was trained along a high [[trellis]], and did his best to reach them by jumping as high as he could into the air.", "Một con cáo đói nhìn thấy mấy chùm nho đẹp treo trên giàn nho cao, và cố hết sức nhảy thật cao lên không trung để với tới chúng.", "“did his best to + V” = cố hết sức làm gì. “hanging from a vine” là cụm V-ing bổ nghĩa cho “bunches”. “that was trained along…” là mệnh đề quan hệ bị động: được uốn dọc theo giàn."], ["But it was all [[in vain]], for they were just out of [[reach]]:", "Nhưng tất cả đều vô ích, vì chúng ở ngay ngoài tầm với:", "“in vain” = vô ích. “out of reach” = ngoài tầm với. “for” ở đây nghĩa là “bởi vì” (cách viết cổ, trang trọng)."], ["so he gave up trying, and walked away with an air of [[dignity]] and [[unconcern]], remarking,", "nên nó bỏ cuộc, và bước đi với vẻ đĩnh đạc, thản nhiên, vừa đi vừa nói:", "“gave up + V-ing” = từ bỏ việc gì. “an air of…” = vẻ, dáng vẻ. “remarking” là cụm V-ing chỉ hành động xảy ra cùng lúc."], ["“I thought those Grapes were [[ripe]], but I see now they are quite [[sour]].”", "“Mình tưởng mấy chùm nho đó chín rồi, nhưng giờ mình thấy chúng chua quá.”", "“I thought… were” dùng quá khứ để nói điều mình tưởng lúc trước. “I see now… are” dùng hiện tại vì nhận ra ngay lúc này. “quite” ở đây gần nghĩa “hoàn toàn”."]]
