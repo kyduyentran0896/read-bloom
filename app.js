@@ -167,10 +167,28 @@ function home() {
 }
 function level(n){var l=LV[n-1],bs=BK.filter(function(b){return b.lv===n}),h='<p class="note" style="margin-top:26px"><a href="#home">← Trang chủ</a></p><h1 style="margin-top:8px">'+l[0]+' <span class="bead">'+l[1]+'</span></h1><p class="note">'+bs.length+' bài đọc</p><div class="list">';bs.forEach(function(b){h+=bookItem(b)});app.innerHTML=h+'</div>'+donate()}
 var CUP='<svg class="cup" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 6c-2 3 2 4 0 8M24 4c-2 3 2 4 0 9"/><path class="f" d="M9 21h26v9c0 6-5 11-13 11S9 36 9 30z"/><path d="M35 24h3a5 5 0 0 1 0 10h-4"/></svg>';function donate(){return '<section class="donate">'+CUP+'<p>'+SETTINGS.donateText+'</p><details class="qrbox"><summary class="btn">Ủng hộ tác giả</summary><img class="qr" src="'+SETTINGS.qr+'" alt="Mã QR ủng hộ ReadBloom" width="260" height="260"><p class="note">'+SETTINGS.qrNote+'</p></details><p class="note" style="margin-top:12px">'+SETTINGS.footNote+'</p></section>'}
-function body(ch){var n=0,h="";PR.P.forEach(function(p,pi){h+='<p class="para">';p.forEach(function(s,si){var t=s[0];
- if(ch){t=t.replace(/\[\[|\]\]/g,"").split(" ").map(function(w){n++;var c=w.replace(/[^A-Za-z-]/g,"");return(n%6===0&&c.length>3)?'<input class="cl" data-a="'+c.toLowerCase()+'" aria-label="điền từ">'+w.replace(c,""):w}).join(" ")}
- else t=t.replace(/\[\[(.+?)\]\]/g,'<button class="v" data-w="$1">$1</button>');
- h+='<span class="s" data-p="'+pi+'" data-s="'+si+'" tabindex="0">'+t+'</span> '});h+='</p>'});return h}
+function body(ch){
+  var n=0, h="";
+  PR.P.forEach(function(p, pi){
+    var cls = (PR.moral && pi === PR.P.length - 1) ? 'para moral-outro' : 'para';
+    h += '<p class="' + cls + '">';
+    p.forEach(function(s, si){
+      var t = s[0];
+      if(ch){
+        t = t.replace(/\[\[|\]\]/g,"").split(" ").map(function(w){
+          n++;
+          var c = w.replace(/[^A-Za-z-]/g,"");
+          return (n%6===0 && c.length>3) ? '<input class="cl" data-a="'+c.toLowerCase()+'" aria-label="điền từ">'+w.replace(c,"") : w;
+        }).join(" ");
+      } else {
+        t = t.replace(/\[\[(.+?)\]\]/g,'<button class="v" data-w="$1">$1</button>');
+      }
+      h += '<span class="s" data-p="'+pi+'" data-s="'+si+'" tabindex="0">'+t+'</span> ';
+    });
+    h += '</p>';
+  });
+  return h;
+}
 function read(){state={ch:0,fc:0,flip:0};T0=Date.now();var keys=Object.keys(PR.V);
  var h='<p class="note" style="margin-top:26px"><a href="#home">← Tất cả bài</a> · '+LV[PR.lv-1][0]+' '+LV[PR.lv-1][1]+'</p><h1 style="margin-top:8px">'+PR.title+'</h1><p class="lead" style="margin:0">'+PR.by+' · '+words().split(" ").length+' từ</p>'+chips()+
  '<div class="tip"><b>Mẹo đọc ở bậc '+LV[PR.lv-1][0]+':</b> '+TIPS[PR.lv].join(" ")+'</div><div class="tools"><button id="tts" class="pri">Nghe đọc</button><button id="chb" class="pri">Chế độ thử thách</button></div><p class="note" id="hint">Bấm vào một câu để thử đoán nghĩa trước, rồi mới xem bản dịch. Bấm từ tô vàng để xem nghĩa.</p><article id="art">'+(PR.img?'<img class="pimg" src="'+PR.img+'" alt="'+PR.title+'">':'')+'<div id="txt">'+body(0)+'</div></article><div class="panel" id="pn" role="status"></div><div id="chk" style="display:none;margin-top:10px"><button id="ckb">Kiểm tra đáp án</button> <span id="ckr" class="note"></span></div>'+
