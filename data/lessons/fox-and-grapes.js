@@ -5,7 +5,7 @@ addLesson({
   "author": "Aesop",
   "by": "Aesop · Bản dịch tiếng Anh của George Fyler Townsend",
   "m": 5,
-  "img": "assets/the-fox-and-the-grapes.jpg",
+  "img": "the-fox-and-the-grapes.jpg",
   "P": [
     [
       ["A Fox one day [[spied]] a beautiful bunch of ripe grapes hanging from a vine trained along the branches of a tree.", "Một ngày nọ, con Cáo nhìn thấy một chùm nho chín mọng đẹp mắt treo lủng lẳng trên dây leo uốn dọc theo các cành của một cái cây.", "Động từ 'spy' ở đây mang nghĩa 'tình cờ phát hiện, nhìn thấy từ xa'; 'trained along...' = được uốn leo dọc theo."],
