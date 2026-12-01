@@ -1,6 +1,7 @@
 addLesson({
  "id":"fox-and-grapes",
  "lv":1,
+ "moral": true,
  "title":"The Fox and the Grapes",
  "author":"Aesop",
  "by":"Aesop · truyện ngụ ngôn",
