@@ -12,7 +12,7 @@ var PLANTS = [
   '<svg class="plant" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1f2421" stroke-width="2" fill="#fffdf9"><ellipse cx="32" cy="14" rx="5.5" ry="10"/><ellipse cx="44" cy="19" rx="5.5" ry="10" transform="rotate(51 44 19)"/><ellipse cx="47" cy="33" rx="5.5" ry="10" transform="rotate(103 47 33)"/><ellipse cx="39" cy="45" rx="5.5" ry="10" transform="rotate(154 39 45)"/><ellipse cx="25" cy="45" rx="5.5" ry="10" transform="rotate(206 25 45)"/><ellipse cx="17" cy="33" rx="5.5" ry="10" transform="rotate(257 17 33)"/><ellipse cx="20" cy="19" rx="5.5" ry="10" transform="rotate(309 20 19)"/></g><circle cx="32" cy="30" r="9.5" fill="#f2c94c" stroke="#1f2421" stroke-width="2"/><circle cx="29" cy="28.5" r="1.3" fill="#1f2421"/><circle cx="35" cy="28.5" r="1.3" fill="#1f2421"/><path d="M28.5 32.5c1.8 2 5.2 2 7 0" fill="none" stroke="#1f2421" stroke-width="1.7" stroke-linecap="round"/></svg>'
 ];
 window.onerror=function(m,u,l){document.getElementById("app").innerHTML="<pre style='color:red;white-space:pre-wrap;padding:12px'>"+m+"\n"+u+":"+l+"</pre>"};
-var VER="8",CATS=window.CATS||{idiom:{n:"Idiom",d:"Những thành ngữ tiếng Anh phổ biến và cách dùng tự nhiên trong đời sống."},slang:{n:"Slang",d:"Tiếng lóng tiếng Anh hiện đại kèm ngữ cảnh sử dụng thực tế."}},LV=window.LV||[["Sprout","A1–A2"],["Bud","A2–B1"],["Bloom","B1–B2"],["Flourish","B2–C1"],["Harbor","C1–C2"]],SETTINGS=window.SETTINGS||{donateText:"",qr:"",qrNote:"",footNote:""},LS={},BK=[],PR=null;function addLesson(o){LS[o.id]=o}
+var VER="9",CATS=window.CATS||{idiom:{n:"Idiom",d:"Những thành ngữ tiếng Anh phổ biến và cách dùng tự nhiên trong đời sống."},slang:{n:"Slang",d:"Tiếng lóng tiếng Anh hiện đại kèm ngữ cảnh sử dụng thực tế."}},LV=window.LV||[["Sprout","A1–A2"],["Bud","A2–B1"],["Bloom","B1–B2"],["Flourish","B2–C1"],["Harbor","C1–C2"]],SETTINGS=window.SETTINGS||{donateText:"",qr:"",qrNote:"",footNote:""},LS={},BK=[],PR=null;function addLesson(o){LS[o.id]=o}
 CATS.idiom=CATS.idiom||{};if(!CATS.idiom.n)CATS.idiom.n="Idiom";if(!CATS.idiom.d)CATS.idiom.d="Những thành ngữ tiếng Anh phổ biến và cách dùng tự nhiên trong đời sống.";
 CATS.slang=CATS.slang||{};if(!CATS.slang.n)CATS.slang.n="Slang";if(!CATS.slang.d)CATS.slang.d="Tiếng lóng tiếng Anh hiện đại kèm ngữ cảnh sử dụng thực tế.";
 function wtd(){var d=new Date();return WOTD[Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%WOTD.length]}
@@ -189,14 +189,42 @@ function body(ch){
   });
   return h;
 }
-function read(){state={ch:0,fc:0,flip:0};T0=Date.now();var keys=Object.keys(PR.V);
- var h='<p class="note" style="margin-top:26px"><a href="#home">← Tất cả bài</a> · '+LV[PR.lv-1][0]+' '+LV[PR.lv-1][1]+'</p><h1 style="margin-top:8px">'+PR.title+'</h1><p class="lead" style="margin:0">'+PR.by+' · '+words().split(" ").length+' từ</p>'+chips()+
- '<div class="tip"><b>Mẹo đọc ở bậc '+LV[PR.lv-1][0]+':</b> '+TIPS[PR.lv].join(" ")+'</div><div class="tools"><button id="tts" class="pri">Nghe đọc</button><button id="chb" class="pri">Chế độ thử thách</button></div><p class="note" id="hint">Bấm vào một câu để thử đoán nghĩa trước, rồi mới xem bản dịch. Bấm từ tô vàng để xem nghĩa.</p><article id="art">'+(PR.img?'<img class="pimg" src="'+PR.img+'" alt="'+PR.title+'">':'')+'<div id="txt">'+body(0)+'</div></article><div class="panel" id="pn" role="status"></div><div id="chk" style="display:none;margin-top:10px"><button id="ckb">Kiểm tra đáp án</button> <span id="ckr" class="note"></span></div>'+
- '<button id="fin" class="btn pri" style="margin-top:18px">Mình đọc xong rồi</button><div id="rw"></div>'+
- '<h2>Thẻ từ vựng</h2><button class="fc" id="fc"></button><div class="tools"><button id="fp">← Trước</button><button id="fn">Tiếp →</button><span class="note" id="fcn"></span></div>'+
- '<h2>Bài tập nhỏ</h2><div id="ex"></div><p id="exr" class="done"></p>'+
- '<h2>Chú thích văn hóa</h2>'+PR.CU.map(function(c){return '<details><summary>'+c[0]+'</summary><p>'+c[1]+'</p></details>'}).join("")+'<h2>Đáp án bài tập nhỏ</h2><details><summary>Bấm để xem đáp án</summary>'+PR.EX.map(function(q,i){return '<p><b>'+(i+1)+'.</b> '+q[1]+' → <b>'+q[2][q[3]]+'</b>'+(q[4]?'<br><span class="note">'+q[4]+'</span>':'')+'</p>'}).join("")+'</details>'+donate();
- app.innerHTML=h;wire(keys)}
+function read() {
+  state = { ch: 0, fc: 0, flip: 0 };
+  T0 = Date.now();
+  var keys = Object.keys((PR && PR.V) || {});
+  var lv = (LV && LV[PR.lv - 1]) || [PR.lv || "", ""];
+  var tipList = (typeof TIPS !== "undefined" && TIPS && TIPS[PR.lv]) || [];
+  var tipText = Array.isArray(tipList) ? tipList.join(" ") : (tipList || "");
+  var cuHtml = (PR.CU || []).map(function (c) {
+    return '<details><summary>' + c[0] + '</summary><p>' + c[1] + '</p></details>';
+  }).join("");
+  var exHtml = (PR.EX || []).map(function (q, i) {
+    var ans = (q[2] && q[3] != null) ? q[2][q[3]] : "";
+    return '<p><b>' + (i + 1) + '.</b> ' + q[1] + ' → <b>' + ans + '</b>' + (q[4] ? '<br><span class="note">' + q[4] + '</span>' : '') + '</p>';
+  }).join("");
+
+  var h =
+    '<p class="note" style="margin-top:26px"><a href="#home">← Tất cả bài</a> · ' + lv[0] + ' ' + lv[1] + '</p>' +
+    '<h1 style="margin-top:8px">' + PR.title + '</h1>' +
+    '<p class="lead" style="margin:0">' + PR.by + ' · ' + words().split(" ").length + ' từ</p>' +
+    chips() +
+    '<div class="tip"><b>Mẹo đọc ở bậc ' + lv[0] + ':</b> ' + tipText + '</div>' +
+    '<div class="tools"><button id="tts" class="pri">Nghe đọc</button><button id="chb" class="pri">Chế độ thử thách</button></div>' +
+    '<p class="note" id="hint">Bấm vào một câu để thử đoán nghĩa trước, rồi mới xem bản dịch. Bấm từ tô vàng để xem nghĩa.</p>' +
+    '<article id="art">' + (PR.img ? '<img class="pimg" src="' + PR.img + '" alt="' + PR.title + '">' : '') + '<div id="txt">' + body(0) + '</div></article>' +
+    '<div class="panel" id="pn" role="status"></div>' +
+    '<div id="chk" style="display:none;margin-top:10px"><button id="ckb">Kiểm tra đáp án</button> <span id="ckr" class="note"></span></div>' +
+    '<button id="fin" class="btn pri" style="margin-top:18px">Mình đọc xong rồi</button><div id="rw"></div>' +
+    '<h2>Thẻ từ vựng</h2><button class="fc" id="fc"></button><div class="tools"><button id="fp">← Trước</button><button id="fn">Tiếp →</button><span class="note" id="fcn"></span></div>' +
+    '<h2>Bài tập nhỏ</h2><div id="ex"></div><p id="exr" class="done"></p>' +
+    '<h2>Chú thích văn hóa</h2>' + cuHtml +
+    '<h2>Đáp án bài tập nhỏ</h2><details><summary>Bấm để xem đáp án</summary>' + exHtml + '</details>' +
+    donate();
+
+  app.innerHTML = h;
+  wire(keys);
+}
 function wire(keys){
  var pn=document.getElementById("pn"),art=document.getElementById("art");
  function card(){var w=keys[state.fc];var im=PR.IMG&&PR.IMG[w]?'<img src="'+PR.IMG[w]+'" alt="'+w+'" style="max-height:90px;max-width:100%;border-radius:8px;display:block;margin:0 auto 6px">':"";document.getElementById("fc").innerHTML=im+(state.flip?w+'<small>'+PR.V[w]+'</small>':w+'<small>Bấm để lật thẻ</small>');document.getElementById("fcn").textContent=(state.fc+1)+"/"+keys.length}
