@@ -5,7 +5,7 @@ addLesson({
   "author": "Guy de Maupassant",
   "by": "Guy de Maupassant (bản dịch tiếng Anh miền công cộng)",
   "m": 8,
-  "img": "assets/pierrot.jpg",
+  "img": "assets/pierrot-puppy.jpg",
   "P": [
     [
       ["Mme. Lefevre was a country [[dame]], a widow, one of these half peasants, with ribbons and bonnets with trimming on them, one of those persons who clipped her words and put on great airs in public, concealing the soul of a [[pretentious]] animal beneath a comical and [[bedizened]] exterior, just as the country-folks hide their coarse red hands in ecru silk gloves.", "Bà Lefevre là một quý bà ở vùng quê, một góa phụ nửa nông dân, đầu đội mũ có viền ren và ruy-băng, thuộc kiểu người nói năng nhát gừng và làm ra vẻ đài các trước đám đông, che giấu tâm hồn của một kẻ hợm hĩnh dưới vẻ ngoài lố bịch lòe loẹt, hệt như dân quê giấu đôi bàn tay thô ráp đỏ ửng trong đôi găng lụa màu mộc.", "Mệnh đề quan hệ 'who clipped... and put on...' bổ nghĩa cho 'persons'; cụm phân từ 'concealing...' diễn tả hành động song song."],
