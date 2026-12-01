@@ -1,6 +1,6 @@
 addLesson({
   "id": "fox-and-grapes",
-  "lv": 2,
+  "lv": 1,
   "title": "The Fox & the Grapes",
   "author": "Aesop",
   "by": "Aesop · Bản dịch tiếng Anh của George Fyler Townsend",
