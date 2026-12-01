@@ -293,3 +293,8 @@ article .cl,
   border-radius: 12px;
   display: block;
 }
+.para.moral-outro {
+  text-align: center;
+  font-style: italic;
+  margin-top: 1.5rem;
+}
