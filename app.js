@@ -11,8 +11,8 @@ var PLANTS = [
   // Level 5: Bông cúc nở rộ 7 cánh
   '<svg class="plant" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1f2421" stroke-width="2" fill="#fffdf9"><ellipse cx="32" cy="14" rx="5.5" ry="10"/><ellipse cx="44" cy="19" rx="5.5" ry="10" transform="rotate(51 44 19)"/><ellipse cx="47" cy="33" rx="5.5" ry="10" transform="rotate(103 47 33)"/><ellipse cx="39" cy="45" rx="5.5" ry="10" transform="rotate(154 39 45)"/><ellipse cx="25" cy="45" rx="5.5" ry="10" transform="rotate(206 25 45)"/><ellipse cx="17" cy="33" rx="5.5" ry="10" transform="rotate(257 17 33)"/><ellipse cx="20" cy="19" rx="5.5" ry="10" transform="rotate(309 20 19)"/></g><circle cx="32" cy="30" r="9.5" fill="#f2c94c" stroke="#1f2421" stroke-width="2"/><circle cx="29" cy="28.5" r="1.3" fill="#1f2421"/><circle cx="35" cy="28.5" r="1.3" fill="#1f2421"/><path d="M28.5 32.5c1.8 2 5.2 2 7 0" fill="none" stroke="#1f2421" stroke-width="1.7" stroke-linecap="round"/></svg>'
 ];
-window.onerror=function(m,u,l){document.getElementById("app").innerHTML="<pre style='color:red;white-space:pre-wrap;padding:12px'>"+m+"\n"+u+":"+l+"</pre>"};
-var VER="17",CATS=window.CATS||{idiom:{n:"Idiom",d:"Những thành ngữ tiếng Anh phổ biến và cách dùng tự nhiên trong đời sống."},slang:{n:"Slang",d:"Tiếng lóng tiếng Anh hiện đại kèm ngữ cảnh sử dụng thực tế."}},LV=window.LV||[["Sprout","A1–A2"],["Bud","A2–B1"],["Bloom","B1–B2"],["Flourish","B2–C1"],["Harbor","C1–C2"]],SETTINGS=window.SETTINGS||{donateText:"",qr:"",qrNote:"",footNote:""},LS={},BK=[],PR=null;function addLesson(o){LS[o.id]=o}
+window.onerror=function(m,u,l){document.getElementById("app").innerHTML="<pre style='color:red;white:pre-wrap;padding:12px'>"+m+"\n"+u+":"+l+"</pre>"};
+var VER="18",CATS=window.CATS||{idiom:{n:"Idiom",d:"Những thành ngữ tiếng Anh phổ biến và cách dùng tự nhiên trong đời sống."},slang:{n:"Slang",d:"Tiếng lóng tiếng Anh hiện đại kèm ngữ cảnh sử dụng thực tế."}},LV=window.LV||[["Sprout","A1–A2"],["Bud","A2–B1"],["Bloom","B1–B2"],["Flourish","B2–C1"],["Harbor","C1–C2"]],SETTINGS=window.SETTINGS||{donateText:"",qr:"",qrNote:"",footNote:""},LS={},BK=[],PR=null;function addLesson(o){LS[o.id]=o}
 function assetImg(folder, src) {
   if (!src) return "";
   if (/^(assets\/|https?:\/\/|\/)/.test(src)) return src;
@@ -20,9 +20,15 @@ function assetImg(folder, src) {
 }
 CATS.idiom=CATS.idiom||{};if(!CATS.idiom.n)CATS.idiom.n="Idiom";if(!CATS.idiom.d)CATS.idiom.d="Những thành ngữ tiếng Anh phổ biến và cách dùng tự nhiên trong đời sống.";
 CATS.slang=CATS.slang||{};if(!CATS.slang.n)CATS.slang.n="Slang";if(!CATS.slang.d)CATS.slang.d="Tiếng lóng tiếng Anh hiện đại kèm ngữ cảnh sử dụng thực tế.";
-function wtd(){var d=new Date();return WOTD[Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%WOTD.length]}
+function wtd(){
+  if (!Array.isArray(WOTD) || !WOTD.length) return null;
+  var vnNow = new Date(Date.now() + 7 * 3600000);
+  var dayNum = Math.floor(Date.UTC(vnNow.getUTCFullYear(), vnNow.getUTCMonth(), vnNow.getUTCDate()) / 864e5);
+  return WOTD[((dayNum % WOTD.length) + WOTD.length) % WOTD.length];
+}
 function wcard() {
   var w = wtd();
+  if (!w) return "";
   return '<div class="wc">' +
     '<p class="wd"><b>Word of the Day:</b> ' + new Date().toLocaleDateString("en-US", {month: "long", day: "numeric"}) + '</p>' +
     '<div class="ww"><span class="wword2">' + w.w + '</span>' +
@@ -49,8 +55,10 @@ function nav(h) {
 }
 var WIMG='<svg viewBox="0 0 220 150" aria-hidden="true"><rect class="pg" x="10" y="20" width="95" height="110" rx="6"/><rect class="pg" x="115" y="20" width="95" height="110" rx="6"/><path class="ln2" d="M24 48h66M24 66h66M24 84h50M130 48h66M130 66h66M130 84h50"/><path class="bk" d="M178 20v34l8-7 8 7V20z"/><path class="sp" d="M110 4l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/></svg>';
 function wotd(idx) {
-  var w = (idx !== undefined && WOTD[idx]) ? WOTD[idx] : wtd();
-  var isToday = (w === wtd());
+  var todayWord = wtd();
+  var w = (idx !== undefined && WOTD[idx]) ? WOTD[idx] : todayWord;
+  if (!w) return;
+  var isToday = (w === todayWord);
   var h = '<div class="wh">' +
     (isToday
       ? '<p class="wd"><b>Word of the Day:</b> ' + new Date().toLocaleDateString("en-US", {month: "long", day: "numeric", year: "numeric"}) + '</p>'
@@ -160,9 +168,10 @@ function home() {
   var btn = document.getElementById("hsay");
   if (btn) {
     btn.onclick = function() {
-      if (window.speechSynthesis) {
+      var cur = wtd();
+      if (cur && window.speechSynthesis) {
         speechSynthesis.cancel();
-        var u = new SpeechSynthesisUtterance(wtd().w);
+        var u = new SpeechSynthesisUtterance(cur.w);
         u.lang = "en-US";
         u.rate = 0.8;
         speechSynthesis.speak(u);
@@ -208,11 +217,12 @@ function read() {
     var ans = (q[2] && q[3] != null) ? q[2][q[3]] : "";
     return '<p><b>' + (i + 1) + '.</b> ' + q[1] + ' → <b>' + ans + '</b>' + (q[4] ? '<br><span class="note">' + q[4] + '</span>' : '') + '</p>';
   }).join("");
+  var byText = PR.by || PR.author || "";
 
   var h =
     '<p class="note" style="margin-top:26px"><a href="#home">← Tất cả bài</a> · ' + lv[0] + ' ' + lv[1] + '</p>' +
     '<h1 style="margin-top:8px">' + PR.title + '</h1>' +
-    '<p class="lead" style="margin:0">' + PR.by + ' · ' + words().split(" ").length + ' từ</p>' +
+    '<p class="lead" style="margin:0">' + byText + ' · ' + words().split(" ").length + ' từ</p>' +
     chips() +
     '<div class="tip"><b>Mẹo đọc ở bậc ' + lv[0] + ':</b> ' + tipText + '</div>' +
     '<div class="tools"><button id="tts" class="pri">Nghe đọc</button><button id="chb" class="pri">Chế độ thử thách</button></div>' +

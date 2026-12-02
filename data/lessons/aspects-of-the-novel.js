@@ -1,5 +1,5 @@
 addLesson({
-  id: "aspects-of-the-novel-story",
+  id: "aspects-of-the-novel",
   lv: 5,
   title: "Aspects of the Novel — II. The Story (Trích đoạn)",
   author: "E. M. Forster",
