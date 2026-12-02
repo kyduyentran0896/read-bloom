@@ -382,7 +382,7 @@ function route() {
   }
 }
 document.getElementById("sform").onsubmit=function(e){e.preventDefault();var q=document.getElementById("q").value.trim();if(q)results(q)};function boot(){var names=MANIFEST.lessons||[],left=names.length;
- function done(){if(typeof buildAutoWotdPool==="function"&&!window._wotdMerged){window._wotdMerged=true;WOTD=WOTD.concat(buildAutoWotdPool(LS,WOTD))}BK=names.filter(function(x){return LS[x]}).map(function(x){var L=LS[x];return {id:L.id,lv:L.lv,t:L.title,a:L.author,m:L.m,ok:1}}).concat((MANIFEST.soon||[]).map(function(x,i){return {id:"soon-"+i,lv:x.lv,t:x.t,a:x.a,m:x.m}}));route()}
+function done(){BK=names.filter(function(x){return LS[x]}).map(function(x){var L=LS[x];return {id:L.id,lv:L.lv,t:L.title,a:L.author,m:L.m,ok:1}}).concat((MANIFEST.soon||[]).map(function(x,i){return {id:"soon-"+i,lv:x.lv,t:x.t,a:x.a,m:x.m}}));route()}
  if(window.BUNDLED||!left){done();return}
  names.forEach(function(x){var s=document.createElement("script");s.src="data/lessons/"+x+".js?v="+VER;s.onload=s.onerror=function(){if(--left===0)done()};document.head.appendChild(s)})}
 addEventListener("hashchange",route);if(!window.BUNDLED)boot();
