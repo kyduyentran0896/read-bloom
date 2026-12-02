@@ -311,9 +311,29 @@ article .cl,
 .side-box {
   padding: 14px;
   border-radius: 14px;
-  border: 1px solid var(--border, var(--line, rgba(128, 128, 128, 0.22)));
-  background: var(--surface, var(--card, rgba(255, 253, 249, 0.9)));
-  color: var(--text, var(--ink, #1f2421));
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  background: #fffdf9;
+  color: #1f2421;
+}
+
+.side-box a,
+.side-box h3,
+.side-box div {
+  color: inherit;
+}
+
+[data-theme="dark"] .side-box {
+  background: #1b1f1d;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f3f5f4;
+}
+
+[data-theme="dark"] .side-link {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="dark"] .side-link:hover {
+  background: rgba(255, 255, 255, 0.07);
 }
 
 .side-h {
