@@ -20,11 +20,18 @@ function assetImg(folder, src) {
 }
 CATS.idiom=CATS.idiom||{};if(!CATS.idiom.n)CATS.idiom.n="Idiom";if(!CATS.idiom.d)CATS.idiom.d="Những thành ngữ tiếng Anh phổ biến và cách dùng tự nhiên trong đời sống.";
 CATS.slang=CATS.slang||{};if(!CATS.slang.n)CATS.slang.n="Slang";if(!CATS.slang.d)CATS.slang.d="Tiếng lóng tiếng Anh hiện đại kèm ngữ cảnh sử dụng thực tế.";
-function wtd(){
+function getDaySerialVn() {
+  var vn = new Date(Date.now() + 7 * 3600000);
+  var todayUtc = Date.UTC(vn.getUTCFullYear(), vn.getUTCMonth(), vn.getUTCDate());
+  var anchorUtc = Date.UTC(2026, 0, 1); // Mốc 01/01/2026
+  return Math.floor((todayUtc - anchorUtc) / 86400000);
+}
+
+function wtd() {
   if (!Array.isArray(WOTD) || !WOTD.length) return null;
-  var vnNow = new Date(Date.now() + 7 * 3600000);
-  var dayNum = Math.floor(Date.UTC(vnNow.getUTCFullYear(), vnNow.getUTCMonth(), vnNow.getUTCDate()) / 864e5);
-  return WOTD[((dayNum % WOTD.length) + WOTD.length) % WOTD.length];
+  var serial = getDaySerialVn();
+  var idx = ((serial % WOTD.length) + WOTD.length) % WOTD.length;
+  return WOTD[idx];
 }
 function wcard() {
   var w = wtd();
@@ -152,22 +159,91 @@ function isDone(id){return ls("done:"+id)==="1"}
 function words(){return PR.P.map(function(p){return p.map(function(s){return s[0]}).join(" ")}).join(" ").replace(/\[\[|\]\]/g,"")}
 function chips(){var d=days().indexOf(today())>=0;return '<div class="goal"><span class="chip">🔥 Chuỗi '+streak()+' ngày</span><span class="chip">'+(d?'✅ Hôm nay đã đọc':'🎯 Mục tiêu hôm nay: đọc 1 bài')+'</span></div>'}
 function bookItem(b){var tg=b.ok?(isDone(b.id)?'<span class="done">Đã đọc ✓</span>':'<span>'+b.m+' phút</span>'):'<span>Sắp có</span>';return (b.ok?'<a class="item" href="#'+b.id+'">':'<div class="item lock">')+'<div><strong>'+b.t+'</strong><br><span>'+b.a+'</span></div>'+tg+(b.ok?'</a>':'</div>')}
+function recentBooks(limit) {
+  limit = limit || 5;
+  return BK.filter(function (b) { return b.ok; })
+    .slice()
+    .reverse()
+    .slice(0, limit);
+}
+
+function popularBooks(limit) {
+  limit = limit || 5;
+  var hist = J("wpm", []);
+  var counts = {};
+  hist.forEach(function (item) {
+    if (item && item.id) counts[item.id] = (counts[item.id] || 0) + 1;
+  });
+
+  return BK.filter(function (b) { return b.ok; })
+    .slice()
+    .sort(function (a, b) {
+      var scoreA = (counts[a.id] || 0) * 100 + (Number(a.reads) || Number(a.lv) || 0);
+      var scoreB = (counts[b.id] || 0) * 100 + (Number(b.reads) || Number(b.lv) || 0);
+      if (scoreB !== scoreA) return scoreB - scoreA;
+      return (Number(b.lv) || 0) - (Number(a.lv) || 0);
+    })
+    .slice(0, limit);
+}
+
+function renderSideCol(title, list, metaBuilder) {
+  var rows = list.map(function (b) {
+    var lvLabel = (LV && LV[b.lv - 1]) ? LV[b.lv - 1][0] : ("Lv " + b.lv);
+    var extra = metaBuilder ? metaBuilder(b, lvLabel) : lvLabel;
+    return '<a class="side-link" href="#' + b.id + '">' +
+      '<div class="side-t">' + esc(b.t) + '</div>' +
+      '<div class="side-m">' + esc(b.a || "") + (extra ? ' · ' + esc(extra) : '') + '</div>' +
+      '</a>';
+  }).join("");
+
+  return '<aside class="side-box">' +
+    '<h3 class="side-h">' + esc(title) + '</h3>' +
+    '<div class="side-list">' + (rows || '<p class="note">Chưa có bài đọc.</p>') + '</div>' +
+    '</aside>';
+}
+
 function home() {
-  var h = '<h1 class="ctr">Your daily space to read, discover, and grow.</h1><p class="lead ctr">Bạn hãy chọn bậc đọc phù hợp với bản thân. Khi đọc, bạn có thể bấm vào câu hoặc từ để xem gợi ý. Nếu thấy dễ hoặc đã có tiến bộ, hãy bước lên bậc tiếp theo nhé!</p><div class="wcw">' + wcard() + '</div><div class="goalc">' + chips() + '</div><div class="hm"><nav class="stairs">';
-  LV.forEach(function(l, i) {
-    h += '<a class="step" href="#level-' + (i + 1) + '" style="--c:var(--s' + (i + 1) + ');--tc:var(--t' + (i + 1) + ')">' + PLANTS[i] + '<span class="pot"><b>' + l[0] + '</b><small>' + l[1] + '</small></span></a>';
+  var leftRail = renderSideCol("Bài mới thêm", recentBooks(5), function (b, lvLabel) {
+    return lvLabel + (b.m ? " · " + b.m + " phút" : "");
   });
-  h += '</nav>';
-  LV.forEach(function(l, i) {
-    var bs = BK.filter(function(b) { return b.lv === i + 1; });
-    h += '<div class="fold" style="--c:var(--s' + (i + 1) + ');--tc:var(--t' + (i + 1) + ')"><h2 class="lvh"><span>' + l[0] + '</span><span class="bead">' + l[1] + '</span></h2><div class="fbody"><div class="list">';
-    bs.slice(0, 3).forEach(function(b) { h += bookItem(b); });
-    h += '</div><p class="more"><a class="seebtn" href="#level-' + (i + 1) + '">Xem tất cả bài ' + l[0] + ' ›</a></p></div></div>';
+
+  var rightRail = renderSideCol("Đọc nhiều nhất", popularBooks(5), function (b, lvLabel) {
+    var hist = J("wpm", []);
+    var times = hist.filter(function (x) { return x && x.id === b.id; }).length;
+    return lvLabel + (times ? " · đã đọc " + times + " lần" : (b.m ? " · " + b.m + " phút" : ""));
   });
-  app.innerHTML = h + '</div>' + donate();
+
+  var centerHtml =
+    '<h1 class="ctr">Your daily space to read, discover, and grow.</h1>' +
+    '<p class="lead ctr">Bạn hãy chọn bậc đọc phù hợp với bản thân. Khi đọc, bạn có thể bấm vào câu hoặc từ để xem gợi ý. Nếu thấy dễ hoặc đã có tiến bộ, hãy bước lên bậc tiếp theo nhé!</p>' +
+    '<div class="wcw">' + wcard() + '</div>' +
+    '<div class="goalc">' + chips() + '</div>' +
+    '<div class="hm"><nav class="stairs">';
+
+  LV.forEach(function (l, i) {
+    centerHtml += '<a class="step" href="#level-' + (i + 1) + '" style="--c:var(--s' + (i + 1) + ');--tc:var(--t' + (i + 1) + ')">' + PLANTS[i] + '<span class="pot"><b>' + l[0] + '</b><small>' + l[1] + '</small></span></a>';
+  });
+  centerHtml += '</nav>';
+
+  LV.forEach(function (l, i) {
+    var bs = BK.filter(function (b) { return b.lv === i + 1; });
+    centerHtml += '<div class="fold" style="--c:var(--s' + (i + 1) + ');--tc:var(--t' + (i + 1) + ')"><h2 class="lvh"><span>' + l[0] + '</span><span class="bead">' + l[1] + '</span></h2><div class="fbody"><div class="list">';
+    bs.slice(0, 3).forEach(function (b) { centerHtml += bookItem(b); });
+    centerHtml += '</div><p class="more"><a class="seebtn" href="#level-' + (i + 1) + '">Xem tất cả bài ' + l[0] + ' ›</a></p></div></div>';
+  });
+  centerHtml += '</div>';
+
+  app.innerHTML =
+    '<div class="home-rails">' +
+      leftRail +
+      '<div class="home-main">' + centerHtml + '</div>' +
+      rightRail +
+    '</div>' +
+    donate();
+
   var btn = document.getElementById("hsay");
   if (btn) {
-    btn.onclick = function() {
+    btn.onclick = function () {
       var cur = wtd();
       if (cur && window.speechSynthesis) {
         speechSynthesis.cancel();

@@ -17,7 +17,6 @@ function buildAutoWotdPool(lsMap, manualWotd) {
     var L = lsMap[id];
     if (!L || !Array.isArray(L.P)) return;
 
-    // Gom toàn bộ câu [en, vi] đã làm sạch dấu [[ ]]
     var sentences = [];
     L.P.forEach(function (para) {
       (para || []).forEach(function (s) {
@@ -29,15 +28,15 @@ function buildAutoWotdPool(lsMap, manualWotd) {
       });
     });
 
-    // 1. Ưu tiên từ đã chú giải trong L.V (có sẵn nghĩa tiếng Việt & câu ví dụ song ngữ)
     var vocabObj = L.V || {};
     Object.keys(vocabObj).forEach(function (rawKey) {
       var clean = rawKey.toLowerCase().trim();
       if (!clean || existing.has(clean) || WOTD_STOP.has(clean)) return;
-      if (clean.indexOf(" ") >= 0 || clean.length < 4) return; // Bỏ qua cụm nhiều từ (thuộc Idiom/Phrase)
+      if (clean.indexOf(" ") >= 0 || clean.length < 4) return;
 
+      var escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       var found = sentences.find(function (st) {
-        return new RegExp("\\b" + clean.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i").test(st.en);
+        return new RegExp("\\b" + escaped + "(?:s|es|ed|ing|d)?\\b", "i").test(st.en);
       }) || sentences[0] || { en: "", vi: "" };
 
       var score = 50 + Number(L.lv || 1) * 5;
@@ -63,6 +62,7 @@ function buildAutoWotdPool(lsMap, manualWotd) {
   });
 
   return Array.from(poolMap.values()).sort(function (a, b) {
-    return b._score - a._score;
+    if (b._score !== a._score) return b._score - a._score;
+    return a.w.localeCompare(b.w);
   });
 }
