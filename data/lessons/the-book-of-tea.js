@@ -4,7 +4,7 @@ addLesson({
   title: "The Book of Tea — I. The Cup of Humanity",
   author: "Kakuzo Okakura",
   m: 15,
-  img: "Tea Bowl, Tea Caddy and Cherry Blossom from album of six leaves by Shibata Zeshin, Honolulu Museum of Art.jpg",
+  img: "the-book-of-tea.jpg",
   P: [
     [
       ["Tea began as a medicine and grew into a beverage.", "Trà khởi đầu là một vị thuốc rồi phát triển thành một thức uống.", "grow into: phát triển trở thành."],
