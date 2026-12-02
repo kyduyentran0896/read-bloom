@@ -12,7 +12,7 @@ var PLANTS = [
   '<svg class="plant" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1f2421" stroke-width="2" fill="#fffdf9"><ellipse cx="32" cy="14" rx="5.5" ry="10"/><ellipse cx="44" cy="19" rx="5.5" ry="10" transform="rotate(51 44 19)"/><ellipse cx="47" cy="33" rx="5.5" ry="10" transform="rotate(103 47 33)"/><ellipse cx="39" cy="45" rx="5.5" ry="10" transform="rotate(154 39 45)"/><ellipse cx="25" cy="45" rx="5.5" ry="10" transform="rotate(206 25 45)"/><ellipse cx="17" cy="33" rx="5.5" ry="10" transform="rotate(257 17 33)"/><ellipse cx="20" cy="19" rx="5.5" ry="10" transform="rotate(309 20 19)"/></g><circle cx="32" cy="30" r="9.5" fill="#f2c94c" stroke="#1f2421" stroke-width="2"/><circle cx="29" cy="28.5" r="1.3" fill="#1f2421"/><circle cx="35" cy="28.5" r="1.3" fill="#1f2421"/><path d="M28.5 32.5c1.8 2 5.2 2 7 0" fill="none" stroke="#1f2421" stroke-width="1.7" stroke-linecap="round"/></svg>'
 ];
 window.onerror=function(m,u,l){document.getElementById("app").innerHTML="<pre style='color:red;white:pre-wrap;padding:12px'>"+m+"\n"+u+":"+l+"</pre>"};
-var VER="21",CATS=window.CATS||{idiom:{n:"Idiom",d:"Những thành ngữ tiếng Anh phổ biến và cách dùng tự nhiên trong đời sống."},slang:{n:"Slang",d:"Tiếng lóng tiếng Anh hiện đại kèm ngữ cảnh sử dụng thực tế."}},LV=window.LV||[["Sprout","A1–A2"],["Bud","A2–B1"],["Bloom","B1–B2"],["Flourish","B2–C1"],["Harbor","C1–C2"]],SETTINGS=window.SETTINGS||{donateText:"",qr:"",qrNote:"",footNote:""},LS={},BK=[],PR=null;function addLesson(o){LS[o.id]=o}
+var VER="22",CATS=window.CATS||{idiom:{n:"Idiom",d:"Những thành ngữ tiếng Anh phổ biến và cách dùng tự nhiên trong đời sống."},slang:{n:"Slang",d:"Tiếng lóng tiếng Anh hiện đại kèm ngữ cảnh sử dụng thực tế."}},LV=window.LV||[["Sprout","A1–A2"],["Bud","A2–B1"],["Bloom","B1–B2"],["Flourish","B2–C1"],["Harbor","C1–C2"]],SETTINGS=window.SETTINGS||{donateText:"",qr:"",qrNote:"",footNote:""},LS={},BK=[],PR=null;function addLesson(o){LS[o.id]=o}
 function assetImg(folder, src) {
   if (!src) return "";
   if (/^(assets\/|https?:\/\/|\/)/.test(src)) return src;
@@ -186,7 +186,7 @@ function popularBooks(limit) {
     .slice(0, limit);
 }
 
-function renderSideCol(title, list, metaBuilder) {
+function renderSideCol(title, list, metaBuilder, extraClass) {
   var rows = list.map(function (b) {
     var lvLabel = (LV && LV[b.lv - 1]) ? LV[b.lv - 1][0] : ("Lv " + b.lv);
     var extra = metaBuilder ? metaBuilder(b, lvLabel) : lvLabel;
@@ -196,7 +196,7 @@ function renderSideCol(title, list, metaBuilder) {
       '</a>';
   }).join("");
 
-  return '<aside class="side-box">' +
+  return '<aside class="side-box' + (extraClass ? ' ' + extraClass : '') + '">' +
     '<h3 class="side-h">' + esc(title) + '</h3>' +
     '<div class="side-list">' + (rows || '<p class="note">Chưa có bài đọc.</p>') + '</div>' +
     '</aside>';
@@ -205,13 +205,13 @@ function renderSideCol(title, list, metaBuilder) {
 function home() {
   var leftRail = renderSideCol("Bài mới thêm", recentBooks(5), function (b, lvLabel) {
     return lvLabel + (b.m ? " · " + b.m + " phút" : "");
-  });
+  }, "rail-left");
 
   var rightRail = renderSideCol("Đọc nhiều nhất", popularBooks(5), function (b, lvLabel) {
     var hist = J("wpm", []);
     var times = hist.filter(function (x) { return x && x.id === b.id; }).length;
     return lvLabel + (times ? " · đã đọc " + times + " lần" : (b.m ? " · " + b.m + " phút" : ""));
-  });
+  }, "rail-right");
 
   var centerHtml =
     '<h1 class="ctr">Your daily space to read, discover, and grow.</h1>' +
