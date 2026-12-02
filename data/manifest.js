@@ -15,7 +15,10 @@ var MANIFEST = {
     "the-metamorphosis-excerpt",
     "the-gingerbread-man",
     "the-peasant-marey",
-    "the-last-leaf"
+    "the-last-leaf",
+    "benjamin-bunny",
+    "aspects-of-the-novel",
+    "the-book-of-tea"
   ],
   "soon": []
 };
