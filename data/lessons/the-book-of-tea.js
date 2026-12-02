@@ -1,5 +1,5 @@
 addLesson({
-  id: "book-of-tea-cup-of-humanity",
+  id: "the book of tea",
   lv: 5,
   title: "The Book of Tea — I. The Cup of Humanity",
   author: "Kakuzo Okakura",
