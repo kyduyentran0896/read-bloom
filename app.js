@@ -20,11 +20,18 @@ function assetImg(folder, src) {
 }
 CATS.idiom=CATS.idiom||{};if(!CATS.idiom.n)CATS.idiom.n="Idiom";if(!CATS.idiom.d)CATS.idiom.d="Những thành ngữ tiếng Anh phổ biến và cách dùng tự nhiên trong đời sống.";
 CATS.slang=CATS.slang||{};if(!CATS.slang.n)CATS.slang.n="Slang";if(!CATS.slang.d)CATS.slang.d="Tiếng lóng tiếng Anh hiện đại kèm ngữ cảnh sử dụng thực tế.";
-function wtd(){
+function getDaySerialVn() {
+  var vn = new Date(Date.now() + 7 * 3600000);
+  var todayUtc = Date.UTC(vn.getUTCFullYear(), vn.getUTCMonth(), vn.getUTCDate());
+  var anchorUtc = Date.UTC(2026, 0, 1); // Mốc 01/01/2026
+  return Math.floor((todayUtc - anchorUtc) / 86400000);
+}
+
+function wtd() {
   if (!Array.isArray(WOTD) || !WOTD.length) return null;
-  var vnNow = new Date(Date.now() + 7 * 3600000);
-  var dayNum = Math.floor(Date.UTC(vnNow.getUTCFullYear(), vnNow.getUTCMonth(), vnNow.getUTCDate()) / 864e5);
-  return WOTD[((dayNum % WOTD.length) + WOTD.length) % WOTD.length];
+  var serial = getDaySerialVn();
+  var idx = ((serial % WOTD.length) + WOTD.length) % WOTD.length;
+  return WOTD[idx];
 }
 function wcard() {
   var w = wtd();
