@@ -364,20 +364,20 @@ article .cl,
 @media (min-width: 1180px) {
   .home-rails > .side-box:first-child {
     position: fixed;
-    top: 24px;
+    top: 152px;
     left: 20px;
     width: 230px;
-    max-height: calc(100vh - 48px);
+    max-height: calc(100vh - 172px);
     overflow-y: auto;
     z-index: 10;
   }
 
   .home-rails > .side-box:last-child {
     position: fixed;
-    top: 24px;
+    top: 152px;
     right: 20px;
     width: 230px;
-    max-height: calc(100vh - 48px);
+    max-height: calc(100vh - 172px);
     overflow-y: auto;
     z-index: 10;
   }
@@ -391,6 +391,7 @@ article .cl,
     max-width: 100%;
   }
 }
+
 @media (prefers-color-scheme: dark) {
   .side-box {
     background: rgba(24, 27, 32, 0.92);
